@@ -18,4 +18,6 @@ Widget html = Html(
 
 ## Maintained by agent44
 
+<a href="https://agent44.ai"><img src="https://raw.githubusercontent.com/agent44-ai/flutter_html_plus/main/doc/maintained-by-agent44.png" alt="Maintained by agent44. Proudly maintained by the team at agent44, AI agents that handle support inside your app."></a>
+
 Proudly maintained by the team at [agent44](https://agent44.ai), AI agents that handle support inside your app.

@@ -1,3 +1,8 @@
+## 1.0.2
+
+ - Show the agent44 image in the README.
+
+
 ## 1.0.1
 
  - First release as `flutter_html_math_plus`, part of [flutter_html_plus](https://pub.dev/packages/flutter_html_plus). Same API as `flutter_html_math` 3.0.0.
