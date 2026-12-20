@@ -320,8 +320,19 @@ class Style {
       letterSpacing: letterSpacing,
       shadows: textShadow,
       wordSpacing: wordSpacing,
-      height: lineHeight?.size ?? 1.0,
+      height: _textHeight(),
     );
+  }
+
+  double _textHeight() {
+    final lh = lineHeight;
+    if (lh?.size == null) return 1.0;
+    if (lh!.units == "length") {
+      final size = fontSize?.value;
+      if (size == null || size <= 0) return 1.0;
+      return lh.size! / size;
+    }
+    return lh.size!;
   }
 
   @override
@@ -373,15 +384,17 @@ class Style {
   }
 
   Style copyOnlyInherited(Style child) {
-    FontSize? finalFontSize = FontSize.inherit(fontSize, child.fontSize);
+    // Relative font sizes (em, %, rem) are resolved later, top-down, by
+    // RelativeSizesProcessing. Resolving them here as well applied them twice.
+    // Only an absolute parent size can be inherited as-is.
+    final FontSize? finalFontSize = child.fontSize ??
+        (fontSize?.unit == Unit.px || fontSize?.unit == Unit.auto
+            ? fontSize
+            : null);
 
-    LineHeight? finalLineHeight = child.lineHeight != null
-        ? child.lineHeight?.units == "length"
-            ? LineHeight(child.lineHeight!.size! /
-                (finalFontSize == null ? 14 : finalFontSize.value) *
-                1.2)
-            : child.lineHeight
-        : lineHeight;
+    // A length (px) line height is inherited as a length and turned into a
+    // multiplier of each element's own font size in generateTextStyle.
+    final LineHeight? finalLineHeight = child.lineHeight ?? lineHeight;
 
     return child.copyWith(
       backgroundColor: child.backgroundColor != const Color(0x00000000)

@@ -703,6 +703,9 @@ class DeclarationVisitor extends css.Visitor {
   Map<String, Map<String, List<css.Expression>>> getDeclarations(
       css.StyleSheet sheet) {
     for (var element in sheet.topLevels) {
+      // Only plain rule sets are supported. At-rules such as @media,
+      // @font-face or @import used to crash the parser.
+      if (element is! css.RuleSet) continue;
       if (element.span != null) {
         _selector = element.span!.text;
         element.visit(this);
@@ -922,34 +925,27 @@ class ExpressionMapping {
 
   static List<FontFeature> expressionToFontFeatureSettings(
       List<css.Expression> value) {
-    List<FontFeature> fontFeatures = [];
+    // Feature tags must be exactly four characters (for example "liga").
+    // Anything else, such as `normal`, is ignored instead of throwing.
+    String tagOf(css.LiteralTerm term) =>
+        term.text.replaceAll('"', '').replaceAll("'", '').trim();
+    int? valueOf(css.LiteralTerm term) => switch (term.text) {
+          'on' => 1,
+          'off' => 0,
+          _ => int.tryParse(term.text),
+        };
+
+    final fontFeatures = <FontFeature>[];
     for (int i = 0; i < value.length; i++) {
-      css.Expression exp = value[i];
-      if (exp is css.LiteralTerm) {
-        if (exp.text != "on" &&
-            exp.text != "off" &&
-            exp.text != "1" &&
-            exp.text != "0") {
-          if (i < value.length - 1) {
-            css.Expression nextExp = value[i + 1];
-            if (nextExp is css.LiteralTerm &&
-                (nextExp.text == "on" ||
-                    nextExp.text == "off" ||
-                    nextExp.text == "1" ||
-                    nextExp.text == "0")) {
-              fontFeatures.add(FontFeature(exp.text,
-                  nextExp.text == "on" || nextExp.text == "1" ? 1 : 0));
-            } else {
-              fontFeatures.add(FontFeature.enable(exp.text));
-            }
-          } else {
-            fontFeatures.add(FontFeature.enable(exp.text));
-          }
-        }
-      }
+      final exp = value[i];
+      if (exp is! css.LiteralTerm || valueOf(exp) != null) continue;
+      final tag = tagOf(exp);
+      if (tag.length != 4) continue;
+      final next = i < value.length - 1 ? value[i + 1] : null;
+      final nextValue = next is css.LiteralTerm ? valueOf(next) : null;
+      fontFeatures.add(FontFeature(tag, nextValue ?? 1));
     }
-    List<FontFeature> finalFontFeatures = fontFeatures.toSet().toList();
-    return finalFontFeatures;
+    return fontFeatures.toSet().toList();
   }
 
   static FontSize? expressionToFontSize(css.Expression value) {

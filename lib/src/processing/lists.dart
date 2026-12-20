@@ -40,7 +40,11 @@ class ListProcessing {
     if (tree.name == 'ol' || tree.name == 'ul') {
       tree.style.counterReset ??= {};
       if (!tree.style.counterReset!.containsKey('list-item')) {
-        tree.style.counterReset!['list-item'] = 0;
+        // <ol start="n"> starts counting at n.
+        final start = tree.name == 'ol'
+            ? int.tryParse(tree.attributes['start']?.trim() ?? '')
+            : null;
+        tree.style.counterReset!['list-item'] = (start ?? 1) - 1;
       }
     }
 
@@ -65,8 +69,22 @@ class ListProcessing {
       });
     }
 
+    // <li value="n"> sets the list-item counter to n for this item and the
+    // items after it.
+    final liValue = tree.name == 'li'
+        ? int.tryParse(tree.attributes['value']?.trim() ?? '')
+        : null;
+    if (liValue != null) {
+      tree.counters
+          .lastWhereOrNull((counter) => counter.name == 'list-item')
+          ?.value = liValue;
+      counters
+          ?.lastWhereOrNull((counter) => counter.name == 'list-item')
+          ?.value = liValue;
+    }
+
     // Increment any counters that are to be incremented
-    if (tree.style.counterIncrement != null) {
+    if (liValue == null && tree.style.counterIncrement != null) {
       tree.style.counterIncrement!.forEach((counterName, increment) {
         tree.counters
             .lastWhereOrNull(
@@ -97,22 +115,27 @@ class ListProcessing {
   /// as a [Marker] on the [Style] object.
   static StyledElement _processListMarkers(StyledElement tree) {
     if (tree.style.display == Display.listItem) {
-      final listStyleType = tree.style.listStyleType ?? ListStyleType.decimal;
+      // A list item outside of a list gets a bullet, like in browsers.
+      final listStyleType = tree.style.listStyleType ?? ListStyleType.disc;
       final counterStyle = CounterStyleRegistry.lookup(
         listStyleType.counterStyle,
       );
+      final counterValue = tree.counters
+              .lastWhereOrNull((counter) => counter.name == 'list-item')
+              ?.value ??
+          1;
       String counterContent;
-      if (tree.style.marker?.content.isNormal ?? true) {
-        counterContent = counterStyle.generateMarkerContent(
-          tree.counters.lastOrNull?.value ?? 0,
-        );
+      if (listStyleType == ListStyleType.none &&
+          (tree.style.marker?.content.isNormal ?? true)) {
+        // list-style-type: none removes the marker.
+        counterContent = '';
+      } else if (tree.style.marker?.content.isNormal ?? true) {
+        counterContent = counterStyle.generateMarkerContent(counterValue);
       } else if (!(tree.style.marker?.content.display ?? true)) {
         counterContent = '';
       } else {
         counterContent = tree.style.marker?.content.replacementContent ??
-            counterStyle.generateMarkerContent(
-              tree.counters.lastOrNull?.value ?? 0,
-            );
+            counterStyle.generateMarkerContent(counterValue);
       }
       tree.style.marker = Marker(
         content: Content(counterContent),

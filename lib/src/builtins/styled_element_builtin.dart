@@ -336,7 +336,14 @@ class StyledElementBuiltIn extends HtmlExtension {
       case "ol":
         styledElement.style = Style(
           display: Display.block,
-          listStyleType: ListStyleType.decimal,
+          // The type attribute (1, a, A, i, I) picks the numbering style.
+          listStyleType: switch (styledElement.attributes['type']) {
+            'a' => ListStyleType.lowerAlpha,
+            'A' => ListStyleType.upperAlpha,
+            'i' => ListStyleType.lowerRoman,
+            'I' => ListStyleType.upperRoman,
+            _ => ListStyleType.decimal,
+          },
           padding: HtmlPaddings.only(inlineStart: 40),
           margin: Margins(
             blockStart: Margin(1, Unit.em),
