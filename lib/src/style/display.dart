@@ -9,7 +9,7 @@ enum Display {
 
   /// Equivalent to css `display: contents;`
   ///
-  /// Not supported by flutter_html
+  /// Not supported by flutter_html_plus
   contents(
     displayBox: DisplayBox.contents,
   ),
@@ -22,7 +22,7 @@ enum Display {
 
   /// Equivalent to css `display: flow-root;`
   ///
-  /// Not supported by flutter_html
+  /// Not supported by flutter_html_plus
   flowRoot(
     displayOutside: DisplayOutside.block,
     displayInside: DisplayInside.flowRoot,
@@ -42,7 +42,7 @@ enum Display {
 
   /// Equivalent to css `display: run-in;`
   ///
-  /// Not supported by flutter_html
+  /// Not supported by flutter_html_plus
   runIn(
     displayOutside: DisplayOutside.runIn,
     displayInside: DisplayInside.flow,
@@ -64,7 +64,7 @@ enum Display {
 
   /// Equivalent to css `display: flex;`
   ///
-  /// Not supported by flutter_html
+  /// Not supported by flutter_html_plus
   flex(
     displayOutside: DisplayOutside.block,
     displayInside: DisplayInside.flex,
@@ -72,7 +72,7 @@ enum Display {
 
   /// Equivalent to css `display: inline-flex;`
   ///
-  /// Not supported by flutter_html
+  /// Not supported by flutter_html_plus
   inlineFlex(
     displayOutside: DisplayOutside.inline,
     displayInside: DisplayInside.flex,
@@ -80,7 +80,7 @@ enum Display {
 
   /// Equivalent to css `display: grid;`
   ///
-  /// Not supported by flutter_html
+  /// Not supported by flutter_html_plus
   grid(
     displayOutside: DisplayOutside.block,
     displayInside: DisplayInside.grid,
@@ -88,7 +88,7 @@ enum Display {
 
   /// Equivalent to css `display: inline-grid;`
   ///
-  /// Not supported by flutter_html
+  /// Not supported by flutter_html_plus
   inlineGrid(
     displayOutside: DisplayOutside.inline,
     displayInside: DisplayInside.grid,

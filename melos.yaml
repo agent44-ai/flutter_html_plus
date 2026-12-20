@@ -1,5 +1,5 @@
-name: flutter_html
-repository: https://github.com/sub6resources/flutter_html
+name: flutter_html_plus
+repository: https://github.com/agent44-ai/flutter_html_plus
 
 packages:
   - packages/*

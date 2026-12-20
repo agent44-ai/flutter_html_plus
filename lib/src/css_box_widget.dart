@@ -2,7 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
-import 'package:flutter_html/flutter_html.dart';
+import 'package:flutter_html_plus/flutter_html_plus.dart';
 
 class CssBoxWidget extends StatelessWidget {
   const CssBoxWidget({

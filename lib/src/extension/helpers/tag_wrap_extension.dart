@@ -1,8 +1,8 @@
 import 'package:flutter/widgets.dart';
-import 'package:flutter_html/src/css_box_widget.dart';
-import 'package:flutter_html/src/extension/html_extension.dart';
-import 'package:flutter_html/src/style.dart';
-import 'package:flutter_html/src/tree/styled_element.dart';
+import 'package:flutter_html_plus/src/css_box_widget.dart';
+import 'package:flutter_html_plus/src/extension/html_extension.dart';
+import 'package:flutter_html_plus/src/style.dart';
+import 'package:flutter_html_plus/src/tree/styled_element.dart';
 import 'package:html/dom.dart' as html;
 
 class TagWrapExtension extends HtmlExtension {

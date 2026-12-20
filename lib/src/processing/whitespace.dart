@@ -1,6 +1,6 @@
 import 'package:collection/collection.dart';
-import 'package:flutter_html/flutter_html.dart';
-import 'package:flutter_html/src/utils.dart';
+import 'package:flutter_html_plus/flutter_html_plus.dart';
+import 'package:flutter_html_plus/src/utils.dart';
 import 'package:html/dom.dart' as html;
 
 class WhitespaceProcessing {

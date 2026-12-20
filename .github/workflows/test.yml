@@ -1,10 +1,10 @@
-name: flutter_html tests
+name: flutter_html_plus tests
 
 on:
   pull_request:
-    branches: [ master ]
+    branches: [ main ]
   push:
-    branches: [ master ]
+    branches: [ main ]
 
 jobs:
   test:

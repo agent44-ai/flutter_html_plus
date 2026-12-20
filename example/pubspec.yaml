@@ -1,5 +1,5 @@
 name: example
-description: flutter_html example app.
+description: flutter_html_plus example app.
 publish_to: none
 version: 1.0.0+1
 
@@ -7,8 +7,8 @@ environment:
   sdk: '>=3.2.0 <4.0.0'
 
 dependencies:
-  flutter_html: ^3.0.0
-  flutter_html_all: ^3.0.0
+  flutter_html_plus: ^3.0.0
+  flutter_html_all_plus: ^3.0.0
   flutter:
     sdk: flutter
 
