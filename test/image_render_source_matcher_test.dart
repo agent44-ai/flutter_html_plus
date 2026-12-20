@@ -1,3 +1,7 @@
+// Material is deprecated in favour of package:material_ui on Flutter 3.47+,
+// but still needed here to support older Flutter versions.
+// ignore_for_file: deprecated_member_use
+
 import 'package:flutter_html_plus/src/builtins/image_builtin.dart';
 import 'package:meta/meta.dart';
 import 'package:flutter/material.dart';
