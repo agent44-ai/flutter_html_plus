@@ -63,8 +63,10 @@ class InteractiveElementBuiltIn extends HtmlExtension {
             ?.map((e) => _processInteractableChild(context, e))
             .toList(),
         recognizer: TapGestureRecognizer()..onTap = onTap,
+        // Keep the child's own style (bold, colour...). It already inherits
+        // the link colour and underline from the <a> through the cascade.
         style:
-            context.styledElement?.style.generateTextStyle() ?? childSpan.style,
+            childSpan.style ?? context.styledElement?.style.generateTextStyle(),
         semanticsLabel: childSpan.semanticsLabel,
         locale: childSpan.locale,
         mouseCursor: childSpan.mouseCursor,

@@ -3,6 +3,11 @@ import 'package:flutter_html_plus/flutter_html_plus.dart';
 import 'package:flutter_html_plus/src/utils.dart';
 import 'package:html/dom.dart' as html;
 
+// Only HTML whitespace collapses. Dart's String.trim() also strips
+// non-breaking spaces (&nbsp;), which must be kept.
+final _leadingHtmlSpace = RegExp(r'^[ \t\n\r\f]+');
+final _trailingHtmlSpace = RegExp(r'[ \t\n\r\f]+$');
+
 class WhitespaceProcessing {
   /// [processWhitespace] handles the removal of unnecessary whitespace from
   /// a StyledElement tree.
@@ -10,9 +15,14 @@ class WhitespaceProcessing {
   /// The criteria for determining which whitespace is replaceable is outlined
   /// at https://www.w3.org/TR/css-text-3/
   /// and summarized at https://medium.com/@patrickbrosset/when-does-white-space-matter-in-html-b90e8a7cdd33
-  static StyledElement processWhitespace(StyledElement tree) {
+  ///
+  /// [rendersContent] tells whether an element without children still renders
+  /// something (for example an element handled by an extension). Whitespace
+  /// after such an element is kept.
+  static StyledElement processWhitespace(StyledElement tree,
+      {bool Function(StyledElement element)? rendersContent}) {
     tree = _processInternalWhitespace(tree);
-    tree = _processInlineWhitespace(tree);
+    tree = _processInlineWhitespace(tree, rendersContent);
     tree = _processBlockWhitespace(tree);
     tree = _removeEmptyElements(tree);
     return tree;
@@ -36,8 +46,10 @@ class WhitespaceProcessing {
   /// [_processInlineWhitespace] is responsible for removing redundant whitespace
   /// between and among inline elements. It does so by creating a boolean [Context]
   /// and passing it to the [_processInlineWhitespaceRecursive] function.
-  static StyledElement _processInlineWhitespace(StyledElement tree) {
-    return _processInlineWhitespaceRecursive(tree, Context(false));
+  static StyledElement _processInlineWhitespace(StyledElement tree,
+      [bool Function(StyledElement element)? rendersContent]) {
+    return _processInlineWhitespaceRecursive(
+        tree, Context(false), rendersContent);
   }
 
   /// [_processBlockWhitespace] removes unnecessary whitespace from block
@@ -97,7 +109,7 @@ class WhitespaceProcessing {
     }
 
     if (element is TextContentElement) {
-      element.text = element.text?.trimLeft();
+      element.text = element.text?.replaceFirst(_leadingHtmlSpace, '');
     } else if (element.children.isNotEmpty) {
       _removeLeadingSpace(element.children.first);
     }
@@ -112,7 +124,7 @@ class WhitespaceProcessing {
     }
 
     if (element is TextContentElement) {
-      element.text = element.text?.trimRight();
+      element.text = element.text?.replaceFirst(_trailingHtmlSpace, '');
     } else if (element.children.isNotEmpty) {
       _removeTrailingSpace(element.children.last);
     }
@@ -123,8 +135,9 @@ class WhitespaceProcessing {
   /// to the w3's HTML whitespace processing specification linked to above.
   static StyledElement _processInlineWhitespaceRecursive(
     StyledElement tree,
-    Context<bool> keepLeadingSpace,
-  ) {
+    Context<bool> keepLeadingSpace, [
+    bool Function(StyledElement element)? rendersContent,
+  ]) {
     if (tree.style.whiteSpace == WhiteSpace.pre) {
       return tree;
     }
@@ -211,7 +224,20 @@ class WhitespaceProcessing {
     }
 
     for (var element in tree.children) {
-      _processInlineWhitespaceRecursive(element, keepLeadingSpace);
+      _processInlineWhitespaceRecursive(
+          element, keepLeadingSpace, rendersContent);
+      // An inline element that renders something without text children
+      // (an image, or a tag handled by an extension) separates the text
+      // around it, so a space after it must be kept.
+      if (element is! TextContentElement &&
+          element is! EmptyContentElement &&
+          element.name != 'br' &&
+          element.children.isEmpty &&
+          element.style.display != Display.block &&
+          (element is ReplacedElement ||
+              (rendersContent?.call(element) ?? false))) {
+        keepLeadingSpace.data = true;
+      }
     }
 
     return tree;

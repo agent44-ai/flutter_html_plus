@@ -706,8 +706,9 @@ class DeclarationVisitor extends css.Visitor {
       // Only plain rule sets are supported. At-rules such as @media,
       // @font-face or @import used to crash the parser.
       if (element is! css.RuleSet) continue;
-      if (element.span != null) {
-        _selector = element.span!.text;
+      final span = (element as css.TreeNode).span;
+      if (span != null) {
+        _selector = span.text;
         element.visit(this);
         if (_result[_selector] != null) {
           _properties.forEach((key, value) {

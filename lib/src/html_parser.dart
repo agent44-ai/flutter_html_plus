@@ -365,7 +365,18 @@ class _HtmlParserState extends State<HtmlParser> {
   /// processing `before`/`after` generated elements, and collapsing margins
   /// according to CSS rules.
   void processTree() {
-    tree = WhitespaceProcessing.processWhitespace(tree);
+    tree = WhitespaceProcessing.processWhitespace(
+      tree,
+      rendersContent: (element) => widget.extensions.any(
+        (extension) => extension.matches(ExtensionContext(
+          node: element.node,
+          parser: widget,
+          styledElement: element,
+          buildContext: context,
+          currentStep: CurrentStep.preProcessing,
+        )),
+      ),
+    );
     tree = RelativeSizesProcessing.processRelativeValues(tree);
     tree = ListProcessing.processLists(tree);
     tree = BeforesAftersProcessing.processBeforesAfters(tree);
