@@ -1,3 +1,10 @@
+## 1.0.1
+
+ - First release as `flutter_html_table_plus`, part of [flutter_html_plus](https://pub.dev/packages/flutter_html_plus). Same API as `flutter_html_table` 3.0.0.
+ - **FIX**: Nested tables threw a dry layout assertion ([Sub6Resources/flutter_html#589](https://github.com/Sub6Resources/flutter_html/issues/589)).
+ - Imports `package:flutter/widgets.dart` instead of the deprecated `material.dart`.
+
+
 ## 3.0.0
 
  - Graduate package to a stable release. See pre-releases prior to this version for changelog entries.

@@ -1,6 +1,7 @@
 name: flutter_html_audio_plus
 description: This extension package allows the <audio> tag to be rendered using the flutter_html_plus package
 version: 1.0.1
+homepage: https://agent44.ai
 repository: https://github.com/agent44-ai/flutter_html_plus
 issue_tracker: https://github.com/agent44-ai/flutter_html_plus/issues
 

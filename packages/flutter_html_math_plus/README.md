@@ -1,6 +1,6 @@
-# flutter_html_math
+# flutter_html_math_plus
 
-Math widget for flutter_html.
+Math widget for flutter_html_plus.
 
 his package renders MathML elements using the [`flutter_math_fork`](https://pub.dev/packages/flutter_math_fork) plugin.
 
@@ -37,3 +37,7 @@ Widget html = Html(
   }
 );
 ```
+
+## Maintained by agent44
+
+Proudly maintained by the team at [agent44](https://agent44.ai), AI agents that handle support inside your app.

@@ -1,6 +1,6 @@
-# flutter_html_video
+# flutter_html_video_plus
 
-Video extension for flutter_html.
+Video extension for flutter_html_plus.
 
 This package renders video elements using the [`chewie`](https://pub.dev/packages/chewie) and the [`video_player`](https://pub.dev/packages/video_player) plugin. 
 
@@ -15,3 +15,7 @@ Widget html = Html(
   }
 );
 ```
+
+## Maintained by agent44
+
+Proudly maintained by the team at [agent44](https://agent44.ai), AI agents that handle support inside your app.

@@ -1,3 +1,9 @@
+## 1.0.1
+
+ - First release as `flutter_html_math_plus`, part of [flutter_html_plus](https://pub.dev/packages/flutter_html_plus). Same API as `flutter_html_math` 3.0.0.
+ - Imports `package:flutter/widgets.dart` instead of the deprecated `material.dart`.
+
+
 ## 3.0.0
 
  - Graduate package to a stable release. See pre-releases prior to this version for changelog entries.

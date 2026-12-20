@@ -1,6 +1,7 @@
 name: flutter_html_plus
-description: A Flutter widget for rendering static HTML and CSS as Flutter widgets.
+description: Render HTML and CSS as Flutter widgets. A maintained flutter_html that builds with html 0.15.7+, with list, CSS, table and layout fixes.
 version: 1.0.1
+homepage: https://agent44.ai
 repository: https://github.com/agent44-ai/flutter_html_plus
 issue_tracker: https://github.com/agent44-ai/flutter_html_plus/issues
 

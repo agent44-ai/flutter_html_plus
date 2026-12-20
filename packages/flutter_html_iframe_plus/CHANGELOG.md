@@ -1,3 +1,10 @@
+## 1.0.1
+
+ - First release as `flutter_html_iframe_plus`, part of [flutter_html_plus](https://pub.dev/packages/flutter_html_plus). Same API as `flutter_html_iframe` 3.0.0.
+ - **FIX**: Web and WebAssembly builds failed with `Undefined name 'platformViewRegistry'` ([Sub6Resources/flutter_html#1484](https://github.com/Sub6Resources/flutter_html/issues/1484)). Now uses `dart:ui_web`; needs Flutter 3.19 or later.
+ - Imports `package:flutter/widgets.dart` instead of the deprecated `material.dart`.
+
+
 ## 3.0.0
 
  - Graduate package to a stable release. See pre-releases prior to this version for changelog entries.

@@ -1,12 +1,13 @@
 name: flutter_html_iframe_plus
 description: This extension package allows the <iframe> tag to be rendered using the flutter_html_plus package
 version: 1.0.1
+homepage: https://agent44.ai
 repository: https://github.com/agent44-ai/flutter_html_plus
 issue_tracker: https://github.com/agent44-ai/flutter_html_plus/issues
 
 environment:
-  sdk: ">=3.2.0 <4.0.0"
-  flutter: ">=3.0.0"
+  sdk: ">=3.3.0 <4.0.0"
+  flutter: ">=3.19.0"
 
 dependencies:
   flutter:
