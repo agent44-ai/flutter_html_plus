@@ -345,10 +345,7 @@ class StyledElementBuiltIn extends HtmlExtension {
             _ => ListStyleType.decimal,
           },
           padding: HtmlPaddings.only(inlineStart: 40),
-          margin: Margins(
-            blockStart: Margin(1, Unit.em),
-            blockEnd: Margin(1, Unit.em),
-          ),
+          margin: _listMargins(context),
         );
         break;
       case "ul":
@@ -356,10 +353,7 @@ class StyledElementBuiltIn extends HtmlExtension {
           display: Display.block,
           listStyleType: ListStyleType.disc,
           padding: HtmlPaddings.only(inlineStart: 40),
-          margin: Margins(
-            blockStart: Margin(1, Unit.em),
-            blockEnd: Margin(1, Unit.em),
-          ),
+          margin: _listMargins(context),
         );
         break;
       case "p":
@@ -489,4 +483,19 @@ class StyledElementBuiltIn extends HtmlExtension {
           .toList(),
     );
   }
+}
+
+/// Lists get 1em above and below, except lists nested in another list,
+/// which browsers render without that gap.
+Margins _listMargins(ExtensionContext context) {
+  var parent = context.node.parent;
+  while (parent != null) {
+    final name = parent.localName;
+    if (name == 'li' || name == 'ul' || name == 'ol') return Margins.zero;
+    parent = parent.parent;
+  }
+  return Margins(
+    blockStart: Margin(1, Unit.em),
+    blockEnd: Margin(1, Unit.em),
+  );
 }
