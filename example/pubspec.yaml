@@ -7,10 +7,30 @@ environment:
   sdk: '>=3.2.0 <4.0.0'
 
 dependencies:
-  flutter_html_plus: ^3.0.0
-  flutter_html_all_plus: ^3.0.0
+  flutter_html_plus:
+    path: ..
+  flutter_html_all_plus:
+    path: ../packages/flutter_html_all_plus
   flutter:
     sdk: flutter
+
+# The extension packages depend on each other by version; point them at this
+# repository so the example always runs against the local code.
+dependency_overrides:
+  flutter_html_audio_plus:
+    path: ../packages/flutter_html_audio_plus
+  flutter_html_iframe_plus:
+    path: ../packages/flutter_html_iframe_plus
+  flutter_html_math_plus:
+    path: ../packages/flutter_html_math_plus
+  flutter_html_svg_plus:
+    path: ../packages/flutter_html_svg_plus
+  flutter_html_table_plus:
+    path: ../packages/flutter_html_table_plus
+  flutter_html_video_plus:
+    path: ../packages/flutter_html_video_plus
+  flutter_html_plus:
+    path: ..
 
 dev_dependencies:
   flutter_test:
