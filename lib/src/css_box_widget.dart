@@ -537,15 +537,21 @@ class RenderCSSBox extends RenderBox
 
     // Calculate child size
     BoxConstraints childConstraints = constraints.copyWith(
+      // Clamp at zero: Android can lay out the first frame with a zero-width
+      // window, and subtracting the margins would give a negative width.
       maxWidth: fixedWidth ??
-          containingBlockSize.width -
-              (margins.left?.value ?? 0) -
-              (margins.right?.value ?? 0),
+          math.max(
+              0.0,
+              containingBlockSize.width -
+                  (margins.left?.value ?? 0) -
+                  (margins.right?.value ?? 0)),
       maxHeight: (this.height.unit != Unit.auto)
           ? this.height.value
-          : containingBlockSize.height -
-              (margins.top?.value ?? 0) -
-              (margins.bottom?.value ?? 0),
+          : math.max(
+              0.0,
+              containingBlockSize.height -
+                  (margins.top?.value ?? 0) -
+                  (margins.bottom?.value ?? 0)),
       minWidth: fixedWidth ?? 0,
       minHeight: (this.height.unit != Unit.auto) ? this.height.value : 0,
     );

@@ -264,5 +264,19 @@ void main() {
       expect(tester.takeException(), isNull);
       expect(find.text('Title', findRichText: true), findsOneWidget);
     });
+
+    testWidgets('a zero-width first frame does not throw', (tester) async {
+      // Android can lay out the first frame with a zero-width window.
+      await tester.pumpWidget(Directionality(
+        textDirection: TextDirection.ltr,
+        child: Center(
+          child: SizedBox(
+            width: 0,
+            child: Html(data: '<p>Text</p><ul><li>Item</li></ul>'),
+          ),
+        ),
+      ));
+      expect(tester.takeException(), isNull);
+    });
   });
 }
