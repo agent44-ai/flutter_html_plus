@@ -238,6 +238,14 @@ class Style {
   /// Default: `none`
   TextTransform? textTransform;
 
+  /// CSS attribute "`text-indent`"
+  ///
+  /// Indents the first line of a block. px, em and rem values are supported.
+  ///
+  /// Inherited: yes,
+  /// Default: 0
+  Length? textIndent;
+
   Style({
     this.backgroundColor,
     this.color,
@@ -277,6 +285,7 @@ class Style {
     this.maxLines,
     this.textOverflow,
     this.textTransform,
+    this.textIndent,
   }) {
     if (alignment == null && (display?.isBlock ?? false)) {
       alignment = Alignment.centerLeft;
@@ -380,6 +389,7 @@ class Style {
       maxLines: other.maxLines,
       textOverflow: other.textOverflow,
       textTransform: other.textTransform,
+      textIndent: other.textIndent,
     );
   }
 
@@ -429,6 +439,7 @@ class Style {
       maxLines: child.maxLines ?? maxLines,
       textOverflow: child.textOverflow ?? textOverflow,
       textTransform: child.textTransform ?? textTransform,
+      textIndent: child.textIndent ?? textIndent,
     );
   }
 
@@ -472,6 +483,7 @@ class Style {
     int? maxLines,
     TextOverflow? textOverflow,
     TextTransform? textTransform,
+    Length? textIndent,
     bool? beforeAfterNull,
   }) {
     return Style(
@@ -514,6 +526,7 @@ class Style {
       maxLines: maxLines ?? this.maxLines,
       textOverflow: textOverflow ?? this.textOverflow,
       textTransform: textTransform ?? this.textTransform,
+      textIndent: textIndent ?? this.textIndent,
     );
   }
 
@@ -549,6 +562,12 @@ class Style {
     final calculatedHeight = height?.calculateRelativeValue(remValue, emValue);
     if (calculatedHeight != null) {
       height = Height(calculatedHeight);
+    }
+
+    final calculatedTextIndent =
+        textIndent?.calculateRelativeValue(remValue, emValue);
+    if (calculatedTextIndent != null) {
+      textIndent = Length(calculatedTextIndent);
     }
 
     final calculatedFontSize =

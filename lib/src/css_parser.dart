@@ -634,6 +634,17 @@ Style declarationsToStyle(Map<String, List<css.Expression>> declarations) {
         case 'text-shadow':
           style.textShadow = ExpressionMapping.expressionToTextShadow(value);
           break;
+        case 'text-indent':
+          final indent = value.first;
+          if (indent is css.LengthTerm ||
+              indent is css.EmTerm ||
+              indent is css.RemTerm ||
+              indent is css.NumberTerm) {
+            final parsed =
+                ExpressionMapping.expressionToLengthOrPercent(indent);
+            style.textIndent = Length(parsed.value, parsed.unit);
+          }
+          break;
         case 'text-transform':
           final val = (value.first as css.LiteralTerm).text;
           if (val == 'uppercase') {

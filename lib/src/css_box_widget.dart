@@ -108,6 +108,15 @@ class CssBoxWidget extends StatelessWidget {
       }
     }
 
+    // text-indent: an empty box in front of the first line. Only blocks get
+    // it; inline elements inherit the value but don't start a line.
+    final indent = style.textIndent?.value ?? 0;
+    if (indent > 0 &&
+        (style.display?.isBlock ?? false) &&
+        _startsWithText(children)) {
+      children.insert(0, WidgetSpan(child: SizedBox(width: indent)));
+    }
+
     return Text.rich(
       TextSpan(
         style: style.generateTextStyle(),
@@ -118,6 +127,13 @@ class CssBoxWidget extends StatelessWidget {
       maxLines: style.maxLines,
       overflow: style.textOverflow ?? TextOverflow.clip,
     );
+  }
+
+  /// Whether the first child is text (and not a nested block), so the block
+  /// has a first line of its own to indent.
+  static bool _startsWithText(List<InlineSpan> children) {
+    final first = children.first;
+    return first is TextSpan;
   }
 
   static InlineSpan? _generateMarkerBoxSpan(Style style) {
