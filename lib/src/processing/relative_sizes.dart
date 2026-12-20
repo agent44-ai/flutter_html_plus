@@ -65,7 +65,10 @@ class RelativeSizesProcessing {
       // physical pixels, but margins/padding using logical pixels.
       final emSize = child.style.fontSize!.value / devicePixelRatio;
 
-      tree.style.setRelativeValues(remFontSize, emSize);
+      // em values of margins, padding, width and height are relative to the
+      // element's own font size. (This used to resolve the parent's values
+      // with the child's font size, and never resolved childless elements.)
+      child.style.setRelativeValues(remFontSize, emSize);
 
       _applyRelativeValuesRecursive(child, remFontSize, devicePixelRatio);
     }

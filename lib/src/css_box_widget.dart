@@ -94,7 +94,9 @@ class CssBoxWidget extends StatelessWidget {
   /// containing those children.
   static Widget _generateWidgetChild(List<InlineSpan> children, Style style) {
     if (children.isEmpty) {
-      return Container();
+      // An empty Container expands to fill its constraints, which made empty
+      // boxes such as <hr> as tall as the available space.
+      return const SizedBox.shrink();
     }
 
     // Generate an inline marker box if the list-style-position is set to
@@ -507,11 +509,20 @@ class RenderCSSBox extends RenderBox
     final CSSBoxParentData parentData = child.parentData! as CSSBoxParentData;
     RenderBox? markerBoxChild = parentData.nextSibling;
 
+    // A percentage width is relative to the containing block.
+    double? fixedWidth;
+    if (this.width.unit == Unit.percent) {
+      if (containingBlockSize.width.isFinite) {
+        fixedWidth = containingBlockSize.width * this.width.value / 100;
+      }
+    } else if (this.width.unit != Unit.auto) {
+      fixedWidth = this.width.value;
+    }
+
     // Calculate child size
     BoxConstraints childConstraints = constraints.copyWith(
-      maxWidth: (this.width.unit != Unit.auto)
-          ? this.width.value
-          : containingBlockSize.width -
+      maxWidth: fixedWidth ??
+          containingBlockSize.width -
               (margins.left?.value ?? 0) -
               (margins.right?.value ?? 0),
       maxHeight: (this.height.unit != Unit.auto)
@@ -519,7 +530,7 @@ class RenderCSSBox extends RenderBox
           : containingBlockSize.height -
               (margins.top?.value ?? 0) -
               (margins.bottom?.value ?? 0),
-      minWidth: (this.width.unit != Unit.auto) ? this.width.value : 0,
+      minWidth: fixedWidth ?? 0,
       minHeight: (this.height.unit != Unit.auto) ? this.height.value : 0,
     );
 
@@ -536,6 +547,7 @@ class RenderCSSBox extends RenderBox
     if (display.isBlock &&
         !shrinkWrap &&
         !childIsReplaced &&
+        fixedWidth == null &&
         containingBlockSize.width.isFinite) {
       childConstraints = childConstraints.enforce(BoxConstraints(
         maxWidth: math.max(

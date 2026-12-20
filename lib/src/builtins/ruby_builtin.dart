@@ -40,7 +40,6 @@ class RubyBuiltIn extends HtmlExtension {
 
   @override
   InlineSpan build(ExtensionContext context) {
-    StyledElement? node;
     List<Widget> widgets = <Widget>[];
     final rubySize = context.parser.style['rt']?.fontSize?.value ??
         max(9.0, context.styledElement!.style.fontSize!.value / 2);
@@ -56,8 +55,16 @@ class RubyBuiltIn extends HtmlExtension {
         children.add(element);
       }
     });
+    // The base text is everything since the previous <rt>. <rp> holds
+    // fallback parentheses for browsers without ruby support, so it is
+    // skipped.
+    final base = StringBuffer();
     for (var c in children) {
-      if (c.name == "rt" && node != null) {
+      if (c.name == "rp") continue;
+      if (c.name == "rt") {
+        if (base.toString().trim().isEmpty) continue;
+        final baseText = base.toString().trim();
+        base.clear();
         final widget = Stack(
           alignment: Alignment.center,
           children: <Widget>[
@@ -69,7 +76,7 @@ class RubyBuiltIn extends HtmlExtension {
                   child: CssBoxWidget(
                     style: c.style,
                     child: Text(
-                      c.element!.innerHtml,
+                      c.node.text ?? '',
                       style: c.style
                           .generateTextStyle()
                           .copyWith(fontSize: rubySize),
@@ -80,22 +87,25 @@ class RubyBuiltIn extends HtmlExtension {
             ),
             CssBoxWidget(
               style: context.styledElement!.style,
-              child: node is TextContentElement
-                  ? Text(
-                      node.text?.trim() ?? "",
-                      style: context.styledElement!.style.generateTextStyle(),
-                    )
-                  : RichText(
-                      text: const TextSpan(
-                          text:
-                              '!rc!')), // TODO was context.parser.parseTree(context, node)),
+              child: Text(
+                baseText,
+                style: context.styledElement!.style.generateTextStyle(),
+              ),
             ),
           ],
         );
         widgets.add(widget);
       } else {
-        node = c;
+        base.write(
+            c is TextContentElement ? (c.text ?? '') : (c.node.text ?? ''));
       }
+    }
+    // Base text without an annotation is shown as is.
+    if (base.toString().trim().isNotEmpty) {
+      widgets.add(Text(
+        base.toString().trim(),
+        style: context.styledElement!.style.generateTextStyle(),
+      ));
     }
 
     return WidgetSpan(

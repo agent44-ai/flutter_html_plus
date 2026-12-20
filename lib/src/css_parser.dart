@@ -1065,6 +1065,12 @@ class ExpressionMapping {
   static Width? expressionToWidth(css.Expression value) {
     if ((value is css.LiteralTerm) && value.text == 'auto') {
       return Width.auto();
+    } else if (value is css.PercentageTerm) {
+      // Resolved against the containing block at layout time.
+      final percent = double.tryParse(value.text);
+      return percent == null || percent < 0
+          ? null
+          : Width(percent, Unit.percent);
     } else {
       final computedValue = expressionToLengthOrPercent(value);
       return Width(computedValue.value, computedValue.unit);
@@ -1073,6 +1079,10 @@ class ExpressionMapping {
 
   static Height? expressionToHeight(css.Expression value) {
     if ((value is css.LiteralTerm) && value.text == 'auto') {
+      return Height.auto();
+    } else if (value is css.PercentageTerm) {
+      // The containing block usually has no definite height, so a
+      // percentage height behaves like auto (as in browsers).
       return Height.auto();
     } else {
       final computedValue = expressionToLengthOrPercent(value);
