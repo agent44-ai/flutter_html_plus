@@ -158,7 +158,6 @@ packages/**/pubspec_overrides.yaml
 
 coverage/
 # Not part of the published package
-packages/
 combine_coverage.sh
 melos.yaml
 test/triage/
