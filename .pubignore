@@ -162,3 +162,7 @@ combine_coverage.sh
 melos.yaml
 test/triage/
 pubspec_overrides.yaml
+doc/banner.png
+doc/maintained-by-agent44.png
+doc/screenshots/framed/
+example/test_screens/

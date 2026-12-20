@@ -1,5 +1,6 @@
 ## 1.0.2
 
+ - Works with flutter_html_plus 4.0.0.
  - README: add the agent44 footer image.
 
 ## 1.0.1

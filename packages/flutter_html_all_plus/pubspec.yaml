@@ -12,7 +12,7 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  flutter_html_plus: ^1.0.1
+  flutter_html_plus: '>=1.0.1 <5.0.0'
   flutter_html_audio_plus: ^1.0.1
   flutter_html_iframe_plus: ^1.0.1
   flutter_html_math_plus: ^1.0.1

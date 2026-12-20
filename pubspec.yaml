@@ -1,6 +1,6 @@
 name: flutter_html_plus
 description: Render HTML and CSS as Flutter widgets. A maintained flutter_html that builds with html 0.15.7+, with list, CSS, table and layout fixes.
-version: 1.0.1
+version: 4.0.0
 homepage: https://agent44.ai
 repository: https://github.com/agent44-ai/flutter_html_plus
 issue_tracker: https://github.com/agent44-ai/flutter_html_plus/issues
@@ -33,16 +33,12 @@ dev_dependencies:
   melos: ^6.3.2
 
 screenshots:
-  - description: 'An example of the output produced by flutter_html_plus'
-    path: example/screenshots/flutter_html_screenshot.png
-  - description: 'Continued example of the output produced by flutter_html_plus'
-    path: example/screenshots/flutter_html_screenshot1.png
-  - description: 'Continued example of the output produced by flutter_html_plus'
-    path: example/screenshots/flutter_html_screenshot2.png
-  - description: 'Continued example of the output produced by flutter_html_plus'
-    path: example/screenshots/flutter_html_screenshot3.png
-  - description: 'Another example of the output produced by flutter_html_plus'
-    path: example/screenshots/flutter_html_readme_screenshot.png
+  - description: A help article with a table, a tip box and a numbered list, rendered with flutter_html_plus
+    path: doc/screenshots/ios_help.png
+  - description: A recipe with nested lists, text-indent and styled spans on Android
+    path: doc/screenshots/android_recipe.png
+  - description: Release notes in dark mode with CSS selectors, sub/sup and a blockquote
+    path: doc/screenshots/ios_notes.png
 
 
 topics:

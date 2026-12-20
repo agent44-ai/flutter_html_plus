@@ -1,5 +1,12 @@
 # Changelog
 
+## 4.0.0
+
+ - **Version jump only, no breaking changes.** The version now sits above the original flutter_html 3.0.0, so it's clear this is the newer package. The API is the same as 1.0.1.
+ - **FIX**: `<details>` works without a `Scaffold` above it and inside elements with a background colour (no more "No Material widget found" or ListTile background assertions).
+ - README and pub.dev: new screenshots of help articles, recipes and release notes rendered with flutter_html_plus.
+ - The add-on packages (1.0.2) accept flutter_html_plus 4.x.
+
 ## 1.0.1
 
 First release as `flutter_html_plus`, a maintained version of [flutter_html](https://pub.dev/packages/flutter_html) 3.0.0. The API is unchanged: switch the package name in your imports and you're done.

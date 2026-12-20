@@ -36,25 +36,30 @@ class DetailsElementBuiltIn extends HtmlExtension {
       // trips a semantics conflict assertion on current Flutter versions.
       child: Semantics(
         container: true,
-        child: ExpansionTile(
-            key: AnchorKey.of(context.parser.key, context.styledElement!),
-            expandedAlignment: Alignment.centerLeft,
-            title: childList.keys.isNotEmpty &&
-                    childList.keys.first.name == "summary"
-                ? CssBoxWidget.withInlineSpanChildren(
-                    children: firstChild == null ? [] : [firstChild],
-                    style: context.styledElement!.style,
-                  )
-                : const Text("Details"),
-            children: [
-              CssBoxWidget.withInlineSpanChildren(
-                children: childList.keys.isNotEmpty &&
-                        childList.keys.first.name == "summary"
-                    ? children.skip(1).toList()
-                    : children.toList(),
-                style: context.styledElement!.style,
-              ),
-            ]),
+        // ExpansionTile paints on the nearest Material. Give it its own, so it
+        // works without a Scaffold and inside elements with a background.
+        child: Material(
+          type: MaterialType.transparency,
+          child: ExpansionTile(
+              key: AnchorKey.of(context.parser.key, context.styledElement!),
+              expandedAlignment: Alignment.centerLeft,
+              title: childList.keys.isNotEmpty &&
+                      childList.keys.first.name == "summary"
+                  ? CssBoxWidget.withInlineSpanChildren(
+                      children: firstChild == null ? [] : [firstChild],
+                      style: context.styledElement!.style,
+                    )
+                  : const Text("Details"),
+              children: [
+                CssBoxWidget.withInlineSpanChildren(
+                  children: childList.keys.isNotEmpty &&
+                          childList.keys.first.name == "summary"
+                      ? children.skip(1).toList()
+                      : children.toList(),
+                  style: context.styledElement!.style,
+                ),
+              ]),
+        ),
       ),
     );
   }

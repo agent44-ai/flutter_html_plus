@@ -278,5 +278,19 @@ void main() {
       ));
       expect(tester.takeException(), isNull);
     });
+
+    testWidgets('<details> works inside a coloured element without a Scaffold',
+        (tester) async {
+      await tester.pumpWidget(MaterialApp(
+        home: ColoredBox(
+          color: const Color(0xFF000000),
+          child: Html(
+              data: '<div style="background-color:#222"><details>'
+                  '<summary>Title</summary><p>Body</p></details></div>'),
+        ),
+      ));
+      expect(tester.takeException(), isNull);
+      expect(find.text('Title', findRichText: true), findsOneWidget);
+    });
   });
 }
