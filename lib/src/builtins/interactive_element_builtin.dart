@@ -1,5 +1,5 @@
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_html_plus/flutter_html_plus.dart';
 import 'package:flutter_html_plus/src/utils.dart';
 import 'package:html/dom.dart' as dom;
@@ -28,9 +28,9 @@ class InteractiveElementBuiltIn extends HtmlExtension {
       children: children,
       href: context.attributes['href'],
       style: Style(
-        color: Colors.blue,
+        color: const Color(0xFF2196F3),
         textDecoration: TextDecoration.underline,
-        textDecorationColor: Colors.blue,
+        textDecorationColor: const Color(0xFF2196F3),
       ),
       node: context.node,
       elementId: context.id,

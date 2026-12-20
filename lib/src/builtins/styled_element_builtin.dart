@@ -1,5 +1,5 @@
 import 'package:collection/collection.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_html_plus/src/anchor.dart';
 import 'package:flutter_html_plus/src/css_box_widget.dart';
 import 'package:flutter_html_plus/src/css_parser.dart';
@@ -319,8 +319,8 @@ class StyledElementBuiltIn extends HtmlExtension {
         break;
       case "mark":
         styledElement.style = Style(
-          color: Colors.black,
-          backgroundColor: Colors.yellow,
+          color: const Color(0xFF000000),
+          backgroundColor: const Color(0xFFFFEB3B),
         );
         break;
       case "nav":

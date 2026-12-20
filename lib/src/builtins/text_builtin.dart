@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_html_plus/flutter_html_plus.dart';
 import 'package:flutter_html_plus/src/utils.dart';
 import 'package:html/dom.dart' as dom;

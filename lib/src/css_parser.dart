@@ -1,7 +1,7 @@
 import 'package:collection/collection.dart';
 import 'package:csslib/visitor.dart' as css;
 import 'package:csslib/parser.dart' as cssparser;
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_html_plus/flutter_html_plus.dart';
 import 'package:flutter_html_plus/src/utils.dart';
 
@@ -109,7 +109,7 @@ Style declarationsToStyle(Map<String, List<css.Expression>> declarations) {
                   width: ExpressionMapping.expressionToBorderWidth(borderWidth),
                   style: ExpressionMapping.expressionToBorderStyle(borderStyle),
                   color: ExpressionMapping.expressionToColor(borderColor) ??
-                      Colors.black,
+                      const Color(0xFF000000),
                 ),
             right: style.border?.right ?? BorderSide.none,
             top: style.border?.top ?? BorderSide.none,
@@ -168,7 +168,7 @@ Style declarationsToStyle(Map<String, List<css.Expression>> declarations) {
                   width: ExpressionMapping.expressionToBorderWidth(borderWidth),
                   style: ExpressionMapping.expressionToBorderStyle(borderStyle),
                   color: ExpressionMapping.expressionToColor(borderColor) ??
-                      Colors.black,
+                      const Color(0xFF000000),
                 ),
             top: style.border?.top ?? BorderSide.none,
             bottom: style.border?.bottom ?? BorderSide.none,
@@ -227,7 +227,7 @@ Style declarationsToStyle(Map<String, List<css.Expression>> declarations) {
                   width: ExpressionMapping.expressionToBorderWidth(borderWidth),
                   style: ExpressionMapping.expressionToBorderStyle(borderStyle),
                   color: ExpressionMapping.expressionToColor(borderColor) ??
-                      Colors.black,
+                      const Color(0xFF000000),
                 ),
             bottom: style.border?.bottom ?? BorderSide.none,
           );
@@ -286,7 +286,7 @@ Style declarationsToStyle(Map<String, List<css.Expression>> declarations) {
                   width: ExpressionMapping.expressionToBorderWidth(borderWidth),
                   style: ExpressionMapping.expressionToBorderStyle(borderStyle),
                   color: ExpressionMapping.expressionToColor(borderColor) ??
-                      Colors.black,
+                      const Color(0xFF000000),
                 ),
           );
           style.border = newBorder;
@@ -824,19 +824,19 @@ class ExpressionMapping {
     return Border(
         top: BorderSide(
             width: top.width,
-            color: top.color ?? Colors.black,
+            color: top.color ?? const Color(0xFF000000),
             style: top.style),
         right: BorderSide(
             width: right.width,
-            color: right.color ?? Colors.black,
+            color: right.color ?? const Color(0xFF000000),
             style: right.style),
         bottom: BorderSide(
             width: bottom.width,
-            color: bottom.color ?? Colors.black,
+            color: bottom.color ?? const Color(0xFF000000),
             style: bottom.style),
         left: BorderSide(
             width: left.width,
-            color: left.color ?? Colors.black,
+            color: left.color ?? const Color(0xFF000000),
             style: left.style));
   }
 
@@ -1460,7 +1460,7 @@ class ExpressionMapping {
               1.0, parsedHsl.first!, parsedHsl[1]!, parsedHsl.last!)
           .toColor();
     } else {
-      return Colors.black;
+      return const Color(0xFF000000);
     }
   }
 

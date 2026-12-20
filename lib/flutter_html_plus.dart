@@ -1,6 +1,6 @@
 library;
 
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_html_plus/src/html_parser.dart';
 import 'package:flutter_html_plus/src/extension/html_extension.dart';
 import 'package:flutter_html_plus/src/style.dart';

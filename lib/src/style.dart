@@ -1,3 +1,5 @@
+// Material is only needed for Style.fromThemeData.
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:flutter_html_plus/flutter_html_plus.dart';
 import 'package:flutter_html_plus/src/css_parser.dart';
@@ -382,7 +384,7 @@ class Style {
         : lineHeight;
 
     return child.copyWith(
-      backgroundColor: child.backgroundColor != Colors.transparent
+      backgroundColor: child.backgroundColor != const Color(0x00000000)
           ? child.backgroundColor
           : backgroundColor,
       color: child.color ?? color,

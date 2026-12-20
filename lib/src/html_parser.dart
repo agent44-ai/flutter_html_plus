@@ -1,6 +1,6 @@
 import 'package:csslib/parser.dart' as css_parser;
 import 'package:csslib/visitor.dart' as css;
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_html_plus/flutter_html_plus.dart';
 import 'package:flutter_html_plus/src/builtins/details_element_builtin.dart';
 import 'package:flutter_html_plus/src/builtins/image_builtin.dart';

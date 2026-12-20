@@ -1,3 +1,5 @@
+// Material is only needed for ExpansionTile.
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:flutter_html_plus/flutter_html_plus.dart';
 

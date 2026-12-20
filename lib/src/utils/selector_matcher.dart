@@ -201,7 +201,7 @@ class _SelectorMatcher extends Visitor {
       case 'nth-last-child':
       case 'nth-of-type':
       case 'nth-last-of-type':
-        final formula = _NthFormula.parse(node.expression.span!.text);
+        final formula = _NthFormula.parse(_spanText(node.expression));
         if (formula == null) return false;
         final siblings =
             node.name.endsWith('of-type') ? _siblingsOfType(e) : _siblings(e);
@@ -212,7 +212,7 @@ class _SelectorMatcher extends Visitor {
         }
         return formula.matches(index + 1);
       case 'lang':
-        final toMatch = node.expression.span!.text;
+        final toMatch = _spanText(node.expression);
         dom.Node? n = e;
         while (n != null) {
           final lang = n.attributes['lang'];
@@ -302,3 +302,6 @@ class _NthFormula {
     return n >= 0 && n == n.truncateToDouble();
   }
 }
+
+/// The raw source text of [node]. `span` is nullable on older csslib versions.
+String _spanText(TreeNode node) => node.span?.text ?? '';

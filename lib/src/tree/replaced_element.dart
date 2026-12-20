@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_html_plus/src/style.dart';
 import 'package:flutter_html_plus/src/tree/styled_element.dart';
