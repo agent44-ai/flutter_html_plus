@@ -1,7 +1,7 @@
 library;
 
 import 'package:chewie/chewie.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_html_plus/flutter_html_plus.dart';
 import 'package:video_player/video_player.dart';
@@ -91,7 +91,7 @@ class _VideoWidgetState extends State<VideoWidget> {
         placeholder:
             attributes['poster'] != null && attributes['poster']!.isNotEmpty
                 ? Image.network(attributes['poster']!)
-                : Container(color: Colors.black),
+                : Container(color: const Color(0xFF000000)),
         autoPlay: attributes['autoplay'] != null,
         looping: attributes['loop'] != null,
         showControls: attributes['controls'] != null,

@@ -1,7 +1,7 @@
 library;
 
 import 'package:html/dom.dart' as dom;
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_html_plus/flutter_html_plus.dart';
 import 'package:flutter_math_fork/flutter_math.dart';
 

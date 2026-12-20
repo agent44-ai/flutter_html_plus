@@ -1,9 +1,9 @@
 import 'dart:convert';
 import 'dart:math';
 
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_html_plus/flutter_html_plus.dart';
-import 'package:flutter_html_iframe_plus/shims/dart_ui.dart' as ui;
+import 'dart:ui_web' as ui;
 import 'package:web/web.dart' show HTMLIFrameElement;
 
 import 'package:webview_flutter/webview_flutter.dart';

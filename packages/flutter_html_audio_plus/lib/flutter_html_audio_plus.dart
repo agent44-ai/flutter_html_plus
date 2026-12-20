@@ -1,7 +1,7 @@
 library;
 
 import 'package:chewie_audio/chewie_audio.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_html_plus/flutter_html_plus.dart';
 import 'package:video_player/video_player.dart';
 import 'package:html/dom.dart' as dom;

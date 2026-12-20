@@ -2,7 +2,7 @@ library;
 
 import 'dart:math';
 
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_html_plus/flutter_html_plus.dart';
 import 'package:flutter_layout_grid/flutter_layout_grid.dart';
 
@@ -118,6 +118,27 @@ class TableHtmlExtension extends HtmlExtension {
   @override
   InlineSpan build(ExtensionContext context) {
     if (context.elementName == "table") {
+      final table = context.styledElement as TableElement;
+      // LayoutBuilder can't report a dry layout, which Flutter needs when a
+      // table sits inside another table or text. Only use it when a <col>
+      // has a percentage width, the one case that needs the constraints.
+      final needsConstraints = table.tableStructure
+          .whereType<TableStyleElement>()
+          .expand((group) => group.children)
+          .any((col) => col.attributes["width"]?.trim().endsWith("%") ?? false);
+      if (!needsConstraints) {
+        return WidgetSpan(
+          child: CssBoxWidget(
+            style: context.style!,
+            child: _layoutCells(
+              table,
+              context.builtChildrenMap!,
+              context,
+              const BoxConstraints(),
+            ),
+          ),
+        );
+      }
       return WidgetSpan(
         child: CssBoxWidget(
           style: context.style!,
