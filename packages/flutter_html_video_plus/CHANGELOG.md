@@ -1,3 +1,7 @@
+## 1.0.2
+
+ - README: add the agent44 footer image.
+
 ## 1.0.1
 
  - First release as `flutter_html_video_plus`, part of [flutter_html_plus](https://pub.dev/packages/flutter_html_plus). Same API as `flutter_html_video` 3.0.0.
