@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_html/src/style.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_html_plus/src/style.dart';
 
 Map<String, String> namedColors = {
   "White": "#FFFFFF",

@@ -1,4 +1,4 @@
-import 'package:flutter_html/flutter_html.dart';
+import 'package:flutter_html_plus/flutter_html_plus.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'test_utils.dart';
@@ -30,7 +30,7 @@ void main() {
     },
   );
 
-  // See https://github.com/Sub6Resurces/flutter_html/issues/1146
+  // See https://github.com/Sub6Resources/flutter_html/issues/1146
   testWidgets(
     "test that extra newlines aren't added unnecessarily",
     (tester) async {

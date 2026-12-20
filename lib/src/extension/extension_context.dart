@@ -1,9 +1,9 @@
 import 'dart:collection';
 
 import 'package:flutter/widgets.dart';
-import 'package:flutter_html/src/html_parser.dart';
-import 'package:flutter_html/src/style.dart';
-import 'package:flutter_html/src/tree/styled_element.dart';
+import 'package:flutter_html_plus/src/html_parser.dart';
+import 'package:flutter_html_plus/src/style.dart';
+import 'package:flutter_html_plus/src/tree/styled_element.dart';
 import 'package:html/dom.dart' as html;
 
 /// Provides information about the current element on the Html tree for

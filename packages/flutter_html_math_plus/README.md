@@ -1,0 +1,43 @@
+# flutter_html_math_plus
+
+Math widget for flutter_html_plus.
+
+his package renders MathML elements using the [`flutter_math_fork`](https://pub.dev/packages/flutter_math_fork) plugin.
+
+When rendering MathML, the package takes the MathML data within the `<math>` tag and tries to parse it to Tex. Then, it will pass the parsed string to `flutter_math_fork`.
+
+Because this package is parsing MathML to Tex, it may not support some functionalities. The current list of supported tags can be found [above](#currently-supported-html-tags), but some of these only have partial support at the moment.
+
+#### Registering the `MathHtmlExtension`:
+
+```dart
+Widget html = Html(
+  extensions: {
+    MathHtmlExtension(),
+  }
+);
+```
+
+If the parsing errors, you can use the `onMathError` property of `MathHtmlExtension` to catch the error and potentially fix it on your end.
+
+The function exposes the parsed Tex `String`, as well as the error and error with type from `flutter_math_fork` as a `String`.
+
+You can analyze the error and the parsed string, and finally return a new instance of `Math.tex()` with the corrected Tex string.
+
+#### `onMathError` example:
+
+```dart
+Widget html = Html(
+  extensions: {
+    MathHtmlExtension(onMathError: (tex, exception, exceptionWithType) {
+      print(exception);
+      //optionally try and correct the Tex string here
+      return Text(exception);
+    }),
+  }
+);
+```
+
+## Maintained by agent44
+
+Proudly maintained by the team at [agent44](https://agent44.ai), AI agents that handle support inside your app.

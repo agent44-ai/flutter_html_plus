@@ -1,6 +1,10 @@
+// Material is deprecated in favour of package:material_ui on Flutter 3.47+,
+// but still needed here to support older Flutter versions.
+// ignore_for_file: deprecated_member_use
+
 import 'package:flutter/material.dart';
-import 'package:flutter_html/flutter_html.dart';
-import 'package:flutter_html_all/flutter_html_all.dart';
+import 'package:flutter_html_plus/flutter_html_plus.dart';
+import 'package:flutter_html_all_plus/flutter_html_all_plus.dart';
 
 void main() => runApp(const MyApp());
 
@@ -15,7 +19,7 @@ class MyApp extends StatelessWidget {
       theme: ThemeData(
         primarySwatch: Colors.deepPurple,
       ),
-      home: const MyHomePage(title: 'flutter_html Example'),
+      home: const MyHomePage(title: 'flutter_html_plus Example'),
     );
   }
 }
@@ -274,7 +278,7 @@ class MyHomePageState extends State<MyHomePage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('flutter_html Example'),
+        title: const Text('flutter_html_plus Example'),
         centerTitle: true,
       ),
       floatingActionButton: FloatingActionButton(

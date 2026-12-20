@@ -1,16 +1,18 @@
+// Material is only needed for Style.fromThemeData.
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
-import 'package:flutter_html/flutter_html.dart';
-import 'package:flutter_html/src/css_parser.dart';
+import 'package:flutter_html_plus/flutter_html_plus.dart';
+import 'package:flutter_html_plus/src/css_parser.dart';
 
 //Export Style value-unit APIs
-export 'package:flutter_html/src/style/display.dart';
-export 'package:flutter_html/src/style/margin.dart';
-export 'package:flutter_html/src/style/padding.dart';
-export 'package:flutter_html/src/style/length.dart';
-export 'package:flutter_html/src/style/size.dart';
-export 'package:flutter_html/src/style/fontsize.dart';
-export 'package:flutter_html/src/style/lineheight.dart';
-export 'package:flutter_html/src/style/marker.dart';
+export 'package:flutter_html_plus/src/style/display.dart';
+export 'package:flutter_html_plus/src/style/margin.dart';
+export 'package:flutter_html_plus/src/style/padding.dart';
+export 'package:flutter_html_plus/src/style/length.dart';
+export 'package:flutter_html_plus/src/style/size.dart';
+export 'package:flutter_html_plus/src/style/fontsize.dart';
+export 'package:flutter_html_plus/src/style/lineheight.dart';
+export 'package:flutter_html_plus/src/style/marker.dart';
 
 ///This class represents all the available CSS attributes
 ///for this package.
@@ -236,6 +238,14 @@ class Style {
   /// Default: `none`
   TextTransform? textTransform;
 
+  /// CSS attribute "`text-indent`"
+  ///
+  /// Indents the first line of a block. px, em and rem values are supported.
+  ///
+  /// Inherited: yes,
+  /// Default: 0
+  Length? textIndent;
+
   Style({
     this.backgroundColor,
     this.color,
@@ -275,6 +285,7 @@ class Style {
     this.maxLines,
     this.textOverflow,
     this.textTransform,
+    this.textIndent,
   }) {
     if (alignment == null && (display?.isBlock ?? false)) {
       alignment = Alignment.centerLeft;
@@ -318,8 +329,19 @@ class Style {
       letterSpacing: letterSpacing,
       shadows: textShadow,
       wordSpacing: wordSpacing,
-      height: lineHeight?.size ?? 1.0,
+      height: _textHeight(),
     );
+  }
+
+  double _textHeight() {
+    final lh = lineHeight;
+    if (lh?.size == null) return 1.0;
+    if (lh!.units == "length") {
+      final size = fontSize?.value;
+      if (size == null || size <= 0) return 1.0;
+      return lh.size! / size;
+    }
+    return lh.size!;
   }
 
   @override
@@ -367,22 +389,25 @@ class Style {
       maxLines: other.maxLines,
       textOverflow: other.textOverflow,
       textTransform: other.textTransform,
+      textIndent: other.textIndent,
     );
   }
 
   Style copyOnlyInherited(Style child) {
-    FontSize? finalFontSize = FontSize.inherit(fontSize, child.fontSize);
+    // Relative font sizes (em, %, rem) are resolved later, top-down, by
+    // RelativeSizesProcessing. Resolving them here as well applied them twice.
+    // Only an absolute parent size can be inherited as-is.
+    final FontSize? finalFontSize = child.fontSize ??
+        (fontSize?.unit == Unit.px || fontSize?.unit == Unit.auto
+            ? fontSize
+            : null);
 
-    LineHeight? finalLineHeight = child.lineHeight != null
-        ? child.lineHeight?.units == "length"
-            ? LineHeight(child.lineHeight!.size! /
-                (finalFontSize == null ? 14 : finalFontSize.value) *
-                1.2)
-            : child.lineHeight
-        : lineHeight;
+    // A length (px) line height is inherited as a length and turned into a
+    // multiplier of each element's own font size in generateTextStyle.
+    final LineHeight? finalLineHeight = child.lineHeight ?? lineHeight;
 
     return child.copyWith(
-      backgroundColor: child.backgroundColor != Colors.transparent
+      backgroundColor: child.backgroundColor != const Color(0x00000000)
           ? child.backgroundColor
           : backgroundColor,
       color: child.color ?? color,
@@ -414,6 +439,7 @@ class Style {
       maxLines: child.maxLines ?? maxLines,
       textOverflow: child.textOverflow ?? textOverflow,
       textTransform: child.textTransform ?? textTransform,
+      textIndent: child.textIndent ?? textIndent,
     );
   }
 
@@ -457,6 +483,7 @@ class Style {
     int? maxLines,
     TextOverflow? textOverflow,
     TextTransform? textTransform,
+    Length? textIndent,
     bool? beforeAfterNull,
   }) {
     return Style(
@@ -499,6 +526,7 @@ class Style {
       maxLines: maxLines ?? this.maxLines,
       textOverflow: textOverflow ?? this.textOverflow,
       textTransform: textTransform ?? this.textTransform,
+      textIndent: textIndent ?? this.textIndent,
     );
   }
 
@@ -534,6 +562,12 @@ class Style {
     final calculatedHeight = height?.calculateRelativeValue(remValue, emValue);
     if (calculatedHeight != null) {
       height = Height(calculatedHeight);
+    }
+
+    final calculatedTextIndent =
+        textIndent?.calculateRelativeValue(remValue, emValue);
+    if (calculatedTextIndent != null) {
+      textIndent = Length(calculatedTextIndent);
     }
 
     final calculatedFontSize =

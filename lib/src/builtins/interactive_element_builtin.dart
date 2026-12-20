@@ -1,7 +1,7 @@
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_html/flutter_html.dart';
-import 'package:flutter_html/src/utils.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_html_plus/flutter_html_plus.dart';
+import 'package:flutter_html_plus/src/utils.dart';
 import 'package:html/dom.dart' as dom;
 
 /// Defines the way an anchor ('a') element is lexed and parsed.
@@ -28,9 +28,9 @@ class InteractiveElementBuiltIn extends HtmlExtension {
       children: children,
       href: context.attributes['href'],
       style: Style(
-        color: Colors.blue,
+        color: const Color(0xFF2196F3),
         textDecoration: TextDecoration.underline,
-        textDecorationColor: Colors.blue,
+        textDecorationColor: const Color(0xFF2196F3),
       ),
       node: context.node,
       elementId: context.id,
@@ -63,8 +63,10 @@ class InteractiveElementBuiltIn extends HtmlExtension {
             ?.map((e) => _processInteractableChild(context, e))
             .toList(),
         recognizer: TapGestureRecognizer()..onTap = onTap,
+        // Keep the child's own style (bold, colour...). It already inherits
+        // the link colour and underline from the <a> through the cascade.
         style:
-            context.styledElement?.style.generateTextStyle() ?? childSpan.style,
+            childSpan.style ?? context.styledElement?.style.generateTextStyle(),
         semanticsLabel: childSpan.semanticsLabel,
         locale: childSpan.locale,
         mouseCursor: childSpan.mouseCursor,

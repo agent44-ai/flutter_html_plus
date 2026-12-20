@@ -1,8 +1,8 @@
 import 'package:flutter/widgets.dart';
-import 'package:flutter_html/src/css_box_widget.dart';
-import 'package:flutter_html/src/extension/html_extension.dart';
-import 'package:flutter_html/src/style.dart';
-import 'package:flutter_html/src/tree/styled_element.dart';
+import 'package:flutter_html_plus/src/css_box_widget.dart';
+import 'package:flutter_html_plus/src/extension/html_extension.dart';
+import 'package:flutter_html_plus/src/style.dart';
+import 'package:flutter_html_plus/src/tree/styled_element.dart';
 import 'package:html/dom.dart' as html;
 
 class TagWrapExtension extends HtmlExtension {
@@ -43,7 +43,10 @@ class TagWrapExtension extends HtmlExtension {
       case CurrentStep.preProcessing:
         return false;
       case CurrentStep.building:
-        return context.styledElement is WrapperElement;
+        // Only build the wrappers this extension created, so that several
+        // TagWrapExtensions can each use their own builder.
+        final element = context.styledElement;
+        return element is WrapperElement && identical(element.wrapper, this);
     }
   }
 
@@ -51,6 +54,7 @@ class TagWrapExtension extends HtmlExtension {
   StyledElement prepare(
       ExtensionContext context, List<StyledElement> children) {
     return WrapperElement(
+      wrapper: this,
       child: context.parser.prepareFromExtension(
         context,
         children,
@@ -73,8 +77,12 @@ class TagWrapExtension extends HtmlExtension {
 }
 
 class WrapperElement extends StyledElement {
+  /// The extension that created this wrapper, if any.
+  final HtmlExtension? wrapper;
+
   WrapperElement({
     required StyledElement child,
+    this.wrapper,
   }) : super(
           node: html.Element.tag("wrapper-element"),
           style: Style(),

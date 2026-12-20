@@ -1,7 +1,39 @@
-# Change Log
+# Changelog
 
-All notable changes to this project will be documented in this file.
-See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
+## 1.0.1
+
+First release as `flutter_html_plus`, a maintained version of [flutter_html](https://pub.dev/packages/flutter_html) 3.0.0. The API is unchanged: switch the package name in your imports and you're done.
+
+ - **FIX**: Builds again with `html` 0.15.7 and later, which removed the private `matches()` function. Selector matching is now built in. ([#1515](https://github.com/Sub6Resources/flutter_html/issues/1515), [#1522](https://github.com/Sub6Resources/flutter_html/issues/1522))
+ - **FIX**: `:nth-child`, `:nth-last-child`, `:nth-of-type`, `:first-of-type` and similar selectors work in `style`. ([#1036](https://github.com/Sub6Resources/flutter_html/issues/1036))
+ - **FIX**: `<ol start>`, `<li value>` and `<ol type>` number lists the way a browser does. ([#1480](https://github.com/Sub6Resources/flutter_html/issues/1480))
+ - **FIX**: `list-style-type: none` hides the marker, and a bare `<li>` gets a bullet instead of a stray `0`. ([#1505](https://github.com/Sub6Resources/flutter_html/issues/1505), [#1389](https://github.com/Sub6Resources/flutter_html/issues/1389))
+ - **FIX**: Nested lists no longer get extra margins.
+ - **FIX**: `<style>` blocks with `@media` rules no longer crash. ([#1060](https://github.com/Sub6Resources/flutter_html/issues/1060))
+ - **FIX**: `font-feature-settings` is parsed properly instead of throwing "Feature tag must be exactly four characters long". ([#1362](https://github.com/Sub6Resources/flutter_html/issues/1362), [#1380](https://github.com/Sub6Resources/flutter_html/issues/1380))
+ - **FIX**: Inherited `em` font sizes and `px` line heights match the browser instead of compounding or being scaled by 1.2. ([#1452](https://github.com/Sub6Resources/flutter_html/issues/1452), [#1367](https://github.com/Sub6Resources/flutter_html/issues/1367))
+ - **FIX**: `<hr>` and other elements with relative sizes no longer render hundreds of pixels tall.
+ - **FIX**: Percentage `width` is supported, on `<hr>` and images among others. ([#1394](https://github.com/Sub6Resources/flutter_html/issues/1394), [#1277](https://github.com/Sub6Resources/flutter_html/issues/1277))
+ - **FIX**: `text-indent` is supported. ([#1057](https://github.com/Sub6Resources/flutter_html/issues/1057), [#1407](https://github.com/Sub6Resources/flutter_html/issues/1407), [#1441](https://github.com/Sub6Resources/flutter_html/issues/1441))
+ - **FIX**: Bold, italic and coloured text keeps its style inside links. ([#1502](https://github.com/Sub6Resources/flutter_html/issues/1502), [#1478](https://github.com/Sub6Resources/flutter_html/issues/1478))
+ - **FIX**: `&nbsp;` at the start or end of text is kept. ([#1439](https://github.com/Sub6Resources/flutter_html/issues/1439), [#1363](https://github.com/Sub6Resources/flutter_html/issues/1363))
+ - **FIX**: The space after an image or a `TagExtension` is kept. ([#1498](https://github.com/Sub6Resources/flutter_html/issues/1498))
+ - **FIX**: Several `TagWrapExtension`s can be used together; each wraps only its own tags. ([#1438](https://github.com/Sub6Resources/flutter_html/issues/1438), [#1307](https://github.com/Sub6Resources/flutter_html/issues/1307))
+ - **FIX**: `<ruby>` renders its text and annotations instead of losing text. ([#1491](https://github.com/Sub6Resources/flutter_html/issues/1491))
+ - **FIX**: `<button>`, `<label>`, `<form>`, `<fieldset>` and similar tags show their content. ([#1378](https://github.com/Sub6Resources/flutter_html/issues/1378))
+ - **FIX**: `ImageExtension` builders run for relative image URLs, and an `ImageExtension` without a builder no longer crashes. ([#1318](https://github.com/Sub6Resources/flutter_html/issues/1318))
+ - **FIX**: `<sub>` and `<sup>` stay inside the line box, so they aren't clipped. ([#1511](https://github.com/Sub6Resources/flutter_html/issues/1511))
+ - **FIX**: Nested tables no longer throw a layout assertion (flutter_html_table_plus). ([#589](https://github.com/Sub6Resources/flutter_html/issues/589))
+ - **FIX**: `<iframe>` builds for web and WebAssembly (flutter_html_iframe_plus). ([#1484](https://github.com/Sub6Resources/flutter_html/issues/1484))
+ - **FIX**: No layout errors when Android lays out the first frame with a zero-width window.
+ - **FIX**: `<details>` no longer trips a semantics assertion on recent Flutter versions.
+ - **FIX**: Imports `package:flutter/widgets.dart` instead of `material.dart` and `cupertino.dart`, which are deprecated from Flutter 3.47.
+
+Issue numbers refer to the original [flutter_html](https://github.com/Sub6Resources/flutter_html/issues) tracker.
+
+## Earlier versions
+
+The entries below are from flutter_html.
 
 #### 3.0.0 *March 2025*
 

@@ -1,7 +1,7 @@
 import 'dart:convert';
 
-import 'package:flutter/material.dart';
-import 'package:flutter_html/flutter_html.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_html_plus/flutter_html_plus.dart';
 
 class ImageBuiltIn extends HtmlExtension {
   final String? dataEncoding;
@@ -161,8 +161,8 @@ class ImageBuiltIn extends HtmlExtension {
 
     return Image.memory(
       decodedImage,
-      width: imageStyle.width?.value,
-      height: imageStyle.height?.value,
+      width: _fixed(imageStyle.width),
+      height: _fixed(imageStyle.height),
       fit: BoxFit.fill,
       errorBuilder: (ctx, error, stackTrace) {
         return Text(
@@ -179,8 +179,8 @@ class ImageBuiltIn extends HtmlExtension {
 
     return Image.asset(
       assetPath,
-      width: imageStyle.width?.value,
-      height: imageStyle.height?.value,
+      width: _fixed(imageStyle.width),
+      height: _fixed(imageStyle.height),
       fit: BoxFit.fill,
       bundle: assetBundle,
       package: assetPackage,
@@ -201,8 +201,8 @@ class ImageBuiltIn extends HtmlExtension {
       childIsReplaced: true,
       child: Image.network(
         element.src,
-        width: imageStyle.width?.value,
-        height: imageStyle.height?.value,
+        width: _fixed(imageStyle.width),
+        height: _fixed(imageStyle.height),
         fit: BoxFit.fill,
         headers: networkHeaders,
         errorBuilder: (ctx, error, stackTrace) {
@@ -214,6 +214,16 @@ class ImageBuiltIn extends HtmlExtension {
       ),
     );
   }
+}
+
+/// The size in logical pixels, or null when it is auto or a percentage (a
+/// percentage width is applied by the surrounding CssBoxWidget).
+double? _fixed(Dimension? dimension) {
+  if (dimension == null) return null;
+  if (dimension.unit == Unit.auto || dimension.unit == Unit.percent) {
+    return null;
+  }
+  return dimension.value;
 }
 
 extension _SetFolding on String {

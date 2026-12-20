@@ -1,5 +1,5 @@
-import 'package:flutter_html/src/style/fontsize.dart';
-import 'package:flutter_html/src/style/length.dart';
+import 'package:flutter_html_plus/src/style/fontsize.dart';
+import 'package:flutter_html_plus/src/style/length.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

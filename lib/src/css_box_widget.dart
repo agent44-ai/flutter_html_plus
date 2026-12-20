@@ -1,8 +1,8 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter/rendering.dart';
-import 'package:flutter_html/flutter_html.dart';
+import 'package:flutter_html_plus/flutter_html_plus.dart';
 
 class CssBoxWidget extends StatelessWidget {
   const CssBoxWidget({
@@ -94,7 +94,9 @@ class CssBoxWidget extends StatelessWidget {
   /// containing those children.
   static Widget _generateWidgetChild(List<InlineSpan> children, Style style) {
     if (children.isEmpty) {
-      return Container();
+      // An empty Container expands to fill its constraints, which made empty
+      // boxes such as <hr> as tall as the available space.
+      return const SizedBox.shrink();
     }
 
     // Generate an inline marker box if the list-style-position is set to
@@ -104,6 +106,15 @@ class CssBoxWidget extends StatelessWidget {
       if (inlineMarkerBox != null) {
         children.insert(0, inlineMarkerBox);
       }
+    }
+
+    // text-indent: an empty box in front of the first line. Only blocks get
+    // it; inline elements inherit the value but don't start a line.
+    final indent = style.textIndent?.value ?? 0;
+    if (indent > 0 &&
+        (style.display?.isBlock ?? false) &&
+        _startsWithText(children)) {
+      children.insert(0, WidgetSpan(child: SizedBox(width: indent)));
     }
 
     return Text.rich(
@@ -116,6 +127,13 @@ class CssBoxWidget extends StatelessWidget {
       maxLines: style.maxLines,
       overflow: style.textOverflow ?? TextOverflow.clip,
     );
+  }
+
+  /// Whether the first child is text (and not a nested block), so the block
+  /// has a first line of its own to indent.
+  static bool _startsWithText(List<InlineSpan> children) {
+    final first = children.first;
+    return first is TextSpan;
   }
 
   static InlineSpan? _generateMarkerBoxSpan(Style style) {
@@ -507,19 +525,34 @@ class RenderCSSBox extends RenderBox
     final CSSBoxParentData parentData = child.parentData! as CSSBoxParentData;
     RenderBox? markerBoxChild = parentData.nextSibling;
 
+    // A percentage width is relative to the containing block.
+    double? fixedWidth;
+    if (this.width.unit == Unit.percent) {
+      if (containingBlockSize.width.isFinite) {
+        fixedWidth = containingBlockSize.width * this.width.value / 100;
+      }
+    } else if (this.width.unit != Unit.auto) {
+      fixedWidth = this.width.value;
+    }
+
     // Calculate child size
     BoxConstraints childConstraints = constraints.copyWith(
-      maxWidth: (this.width.unit != Unit.auto)
-          ? this.width.value
-          : containingBlockSize.width -
-              (margins.left?.value ?? 0) -
-              (margins.right?.value ?? 0),
+      // Clamp at zero: Android can lay out the first frame with a zero-width
+      // window, and subtracting the margins would give a negative width.
+      maxWidth: fixedWidth ??
+          math.max(
+              0.0,
+              containingBlockSize.width -
+                  (margins.left?.value ?? 0) -
+                  (margins.right?.value ?? 0)),
       maxHeight: (this.height.unit != Unit.auto)
           ? this.height.value
-          : containingBlockSize.height -
-              (margins.top?.value ?? 0) -
-              (margins.bottom?.value ?? 0),
-      minWidth: (this.width.unit != Unit.auto) ? this.width.value : 0,
+          : math.max(
+              0.0,
+              containingBlockSize.height -
+                  (margins.top?.value ?? 0) -
+                  (margins.bottom?.value ?? 0)),
+      minWidth: fixedWidth ?? 0,
       minHeight: (this.height.unit != Unit.auto) ? this.height.value : 0,
     );
 
@@ -536,6 +569,7 @@ class RenderCSSBox extends RenderBox
     if (display.isBlock &&
         !shrinkWrap &&
         !childIsReplaced &&
+        fixedWidth == null &&
         containingBlockSize.width.isFinite) {
       childConstraints = childConstraints.enforce(BoxConstraints(
         maxWidth: math.max(

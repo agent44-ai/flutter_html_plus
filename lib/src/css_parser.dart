@@ -1,9 +1,9 @@
 import 'package:collection/collection.dart';
 import 'package:csslib/visitor.dart' as css;
 import 'package:csslib/parser.dart' as cssparser;
-import 'package:flutter/material.dart';
-import 'package:flutter_html/flutter_html.dart';
-import 'package:flutter_html/src/utils.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_html_plus/flutter_html_plus.dart';
+import 'package:flutter_html_plus/src/utils.dart';
 
 //TODO refactor
 Style declarationsToStyle(Map<String, List<css.Expression>> declarations) {
@@ -109,7 +109,7 @@ Style declarationsToStyle(Map<String, List<css.Expression>> declarations) {
                   width: ExpressionMapping.expressionToBorderWidth(borderWidth),
                   style: ExpressionMapping.expressionToBorderStyle(borderStyle),
                   color: ExpressionMapping.expressionToColor(borderColor) ??
-                      Colors.black,
+                      const Color(0xFF000000),
                 ),
             right: style.border?.right ?? BorderSide.none,
             top: style.border?.top ?? BorderSide.none,
@@ -168,7 +168,7 @@ Style declarationsToStyle(Map<String, List<css.Expression>> declarations) {
                   width: ExpressionMapping.expressionToBorderWidth(borderWidth),
                   style: ExpressionMapping.expressionToBorderStyle(borderStyle),
                   color: ExpressionMapping.expressionToColor(borderColor) ??
-                      Colors.black,
+                      const Color(0xFF000000),
                 ),
             top: style.border?.top ?? BorderSide.none,
             bottom: style.border?.bottom ?? BorderSide.none,
@@ -227,7 +227,7 @@ Style declarationsToStyle(Map<String, List<css.Expression>> declarations) {
                   width: ExpressionMapping.expressionToBorderWidth(borderWidth),
                   style: ExpressionMapping.expressionToBorderStyle(borderStyle),
                   color: ExpressionMapping.expressionToColor(borderColor) ??
-                      Colors.black,
+                      const Color(0xFF000000),
                 ),
             bottom: style.border?.bottom ?? BorderSide.none,
           );
@@ -286,7 +286,7 @@ Style declarationsToStyle(Map<String, List<css.Expression>> declarations) {
                   width: ExpressionMapping.expressionToBorderWidth(borderWidth),
                   style: ExpressionMapping.expressionToBorderStyle(borderStyle),
                   color: ExpressionMapping.expressionToColor(borderColor) ??
-                      Colors.black,
+                      const Color(0xFF000000),
                 ),
           );
           style.border = newBorder;
@@ -634,6 +634,17 @@ Style declarationsToStyle(Map<String, List<css.Expression>> declarations) {
         case 'text-shadow':
           style.textShadow = ExpressionMapping.expressionToTextShadow(value);
           break;
+        case 'text-indent':
+          final indent = value.first;
+          if (indent is css.LengthTerm ||
+              indent is css.EmTerm ||
+              indent is css.RemTerm ||
+              indent is css.NumberTerm) {
+            final parsed =
+                ExpressionMapping.expressionToLengthOrPercent(indent);
+            style.textIndent = Length(parsed.value, parsed.unit);
+          }
+          break;
         case 'text-transform':
           final val = (value.first as css.LiteralTerm).text;
           if (val == 'uppercase') {
@@ -703,8 +714,12 @@ class DeclarationVisitor extends css.Visitor {
   Map<String, Map<String, List<css.Expression>>> getDeclarations(
       css.StyleSheet sheet) {
     for (var element in sheet.topLevels) {
-      if (element.span != null) {
-        _selector = element.span!.text;
+      // Only plain rule sets are supported. At-rules such as @media,
+      // @font-face or @import used to crash the parser.
+      if (element is! css.RuleSet) continue;
+      final span = (element as css.TreeNode).span;
+      if (span != null) {
+        _selector = span.text;
         element.visit(this);
         if (_result[_selector] != null) {
           _properties.forEach((key, value) {
@@ -824,19 +839,19 @@ class ExpressionMapping {
     return Border(
         top: BorderSide(
             width: top.width,
-            color: top.color ?? Colors.black,
+            color: top.color ?? const Color(0xFF000000),
             style: top.style),
         right: BorderSide(
             width: right.width,
-            color: right.color ?? Colors.black,
+            color: right.color ?? const Color(0xFF000000),
             style: right.style),
         bottom: BorderSide(
             width: bottom.width,
-            color: bottom.color ?? Colors.black,
+            color: bottom.color ?? const Color(0xFF000000),
             style: bottom.style),
         left: BorderSide(
             width: left.width,
-            color: left.color ?? Colors.black,
+            color: left.color ?? const Color(0xFF000000),
             style: left.style));
   }
 
@@ -922,34 +937,27 @@ class ExpressionMapping {
 
   static List<FontFeature> expressionToFontFeatureSettings(
       List<css.Expression> value) {
-    List<FontFeature> fontFeatures = [];
+    // Feature tags must be exactly four characters (for example "liga").
+    // Anything else, such as `normal`, is ignored instead of throwing.
+    String tagOf(css.LiteralTerm term) =>
+        term.text.replaceAll('"', '').replaceAll("'", '').trim();
+    int? valueOf(css.LiteralTerm term) => switch (term.text) {
+          'on' => 1,
+          'off' => 0,
+          _ => int.tryParse(term.text),
+        };
+
+    final fontFeatures = <FontFeature>[];
     for (int i = 0; i < value.length; i++) {
-      css.Expression exp = value[i];
-      if (exp is css.LiteralTerm) {
-        if (exp.text != "on" &&
-            exp.text != "off" &&
-            exp.text != "1" &&
-            exp.text != "0") {
-          if (i < value.length - 1) {
-            css.Expression nextExp = value[i + 1];
-            if (nextExp is css.LiteralTerm &&
-                (nextExp.text == "on" ||
-                    nextExp.text == "off" ||
-                    nextExp.text == "1" ||
-                    nextExp.text == "0")) {
-              fontFeatures.add(FontFeature(exp.text,
-                  nextExp.text == "on" || nextExp.text == "1" ? 1 : 0));
-            } else {
-              fontFeatures.add(FontFeature.enable(exp.text));
-            }
-          } else {
-            fontFeatures.add(FontFeature.enable(exp.text));
-          }
-        }
-      }
+      final exp = value[i];
+      if (exp is! css.LiteralTerm || valueOf(exp) != null) continue;
+      final tag = tagOf(exp);
+      if (tag.length != 4) continue;
+      final next = i < value.length - 1 ? value[i + 1] : null;
+      final nextValue = next is css.LiteralTerm ? valueOf(next) : null;
+      fontFeatures.add(FontFeature(tag, nextValue ?? 1));
     }
-    List<FontFeature> finalFontFeatures = fontFeatures.toSet().toList();
-    return finalFontFeatures;
+    return fontFeatures.toSet().toList();
   }
 
   static FontSize? expressionToFontSize(css.Expression value) {
@@ -1068,6 +1076,12 @@ class ExpressionMapping {
   static Width? expressionToWidth(css.Expression value) {
     if ((value is css.LiteralTerm) && value.text == 'auto') {
       return Width.auto();
+    } else if (value is css.PercentageTerm) {
+      // Resolved against the containing block at layout time.
+      final percent = double.tryParse(value.text);
+      return percent == null || percent < 0
+          ? null
+          : Width(percent, Unit.percent);
     } else {
       final computedValue = expressionToLengthOrPercent(value);
       return Width(computedValue.value, computedValue.unit);
@@ -1076,6 +1090,10 @@ class ExpressionMapping {
 
   static Height? expressionToHeight(css.Expression value) {
     if ((value is css.LiteralTerm) && value.text == 'auto') {
+      return Height.auto();
+    } else if (value is css.PercentageTerm) {
+      // The containing block usually has no definite height, so a
+      // percentage height behaves like auto (as in browsers).
       return Height.auto();
     } else {
       final computedValue = expressionToLengthOrPercent(value);
@@ -1460,7 +1478,7 @@ class ExpressionMapping {
               1.0, parsedHsl.first!, parsedHsl[1]!, parsedHsl.last!)
           .toColor();
     } else {
-      return Colors.black;
+      return const Color(0xFF000000);
     }
   }
 

@@ -1,4 +1,4 @@
-import 'package:flutter_html/flutter_html.dart';
+import 'package:flutter_html_plus/flutter_html_plus.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../test_utils.dart';

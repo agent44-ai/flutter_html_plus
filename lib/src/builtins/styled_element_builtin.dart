@@ -1,11 +1,11 @@
 import 'package:collection/collection.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_html/src/anchor.dart';
-import 'package:flutter_html/src/css_box_widget.dart';
-import 'package:flutter_html/src/css_parser.dart';
-import 'package:flutter_html/src/extension/html_extension.dart';
-import 'package:flutter_html/src/style.dart';
-import 'package:flutter_html/src/tree/styled_element.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_html_plus/src/anchor.dart';
+import 'package:flutter_html_plus/src/css_box_widget.dart';
+import 'package:flutter_html_plus/src/css_parser.dart';
+import 'package:flutter_html_plus/src/extension/html_extension.dart';
+import 'package:flutter_html_plus/src/style.dart';
+import 'package:flutter_html_plus/src/tree/styled_element.dart';
 import 'package:html/dom.dart' as dom;
 
 class StyledElementBuiltIn extends HtmlExtension {
@@ -319,8 +319,8 @@ class StyledElementBuiltIn extends HtmlExtension {
         break;
       case "mark":
         styledElement.style = Style(
-          color: Colors.black,
-          backgroundColor: Colors.yellow,
+          color: const Color(0xFF000000),
+          backgroundColor: const Color(0xFFFFEB3B),
         );
         break;
       case "nav":
@@ -336,12 +336,16 @@ class StyledElementBuiltIn extends HtmlExtension {
       case "ol":
         styledElement.style = Style(
           display: Display.block,
-          listStyleType: ListStyleType.decimal,
+          // The type attribute (1, a, A, i, I) picks the numbering style.
+          listStyleType: switch (styledElement.attributes['type']) {
+            'a' => ListStyleType.lowerAlpha,
+            'A' => ListStyleType.upperAlpha,
+            'i' => ListStyleType.lowerRoman,
+            'I' => ListStyleType.upperRoman,
+            _ => ListStyleType.decimal,
+          },
           padding: HtmlPaddings.only(inlineStart: 40),
-          margin: Margins(
-            blockStart: Margin(1, Unit.em),
-            blockEnd: Margin(1, Unit.em),
-          ),
+          margin: _listMargins(context),
         );
         break;
       case "ul":
@@ -349,10 +353,7 @@ class StyledElementBuiltIn extends HtmlExtension {
           display: Display.block,
           listStyleType: ListStyleType.disc,
           padding: HtmlPaddings.only(inlineStart: 40),
-          margin: Margins(
-            blockStart: Margin(1, Unit.em),
-            blockEnd: Margin(1, Unit.em),
-          ),
+          margin: _listMargins(context),
         );
         break;
       case "p":
@@ -482,4 +483,19 @@ class StyledElementBuiltIn extends HtmlExtension {
           .toList(),
     );
   }
+}
+
+/// Lists get 1em above and below, except lists nested in another list,
+/// which browsers render without that gap.
+Margins _listMargins(ExtensionContext context) {
+  var parent = context.node.parent;
+  while (parent != null) {
+    final name = parent.localName;
+    if (name == 'li' || name == 'ul' || name == 'ol') return Margins.zero;
+    parent = parent.parent;
+  }
+  return Margins(
+    blockStart: Margin(1, Unit.em),
+    blockEnd: Margin(1, Unit.em),
+  );
 }

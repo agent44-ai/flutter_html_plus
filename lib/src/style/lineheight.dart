@@ -6,19 +6,19 @@ class LineHeight {
   const LineHeight(this.size, {this.units = ""});
 
   factory LineHeight.percent(double percent) {
-    return LineHeight(percent / 100.0 * 1.2, units: "%");
+    return LineHeight(percent / 100.0, units: "%");
   }
 
   factory LineHeight.em(double em) {
-    return LineHeight(em * 1.2, units: "em");
+    return LineHeight(em, units: "em");
   }
 
   factory LineHeight.rem(double rem) {
-    return LineHeight(rem * 1.2, units: "rem");
+    return LineHeight(rem, units: "rem");
   }
 
   factory LineHeight.number(double num) {
-    return LineHeight(num * 1.2, units: "number");
+    return LineHeight(num, units: "number");
   }
 
   static const normal = LineHeight(1.2);

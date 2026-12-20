@@ -1,6 +1,6 @@
-import 'package:flutter_html/flutter_html.dart';
-import 'package:flutter_html/src/css_parser.dart';
-import 'package:flutter_html/src/utils.dart';
+import 'package:flutter_html_plus/flutter_html_plus.dart';
+import 'package:flutter_html_plus/src/css_parser.dart';
+import 'package:flutter_html_plus/src/utils.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// Tests the file lib/src/utils.dart

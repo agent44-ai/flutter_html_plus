@@ -1,20 +1,20 @@
 import 'package:csslib/parser.dart' as css_parser;
 import 'package:csslib/visitor.dart' as css;
-import 'package:flutter/material.dart';
-import 'package:flutter_html/flutter_html.dart';
-import 'package:flutter_html/src/builtins/details_element_builtin.dart';
-import 'package:flutter_html/src/builtins/image_builtin.dart';
-import 'package:flutter_html/src/builtins/interactive_element_builtin.dart';
-import 'package:flutter_html/src/builtins/ruby_builtin.dart';
-import 'package:flutter_html/src/builtins/styled_element_builtin.dart';
-import 'package:flutter_html/src/builtins/text_builtin.dart';
-import 'package:flutter_html/src/builtins/vertical_align_builtin.dart';
-import 'package:flutter_html/src/css_parser.dart';
-import 'package:flutter_html/src/processing/befores_afters.dart';
-import 'package:flutter_html/src/processing/lists.dart';
-import 'package:flutter_html/src/processing/margins.dart';
-import 'package:flutter_html/src/processing/relative_sizes.dart';
-import 'package:flutter_html/src/processing/whitespace.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_html_plus/flutter_html_plus.dart';
+import 'package:flutter_html_plus/src/builtins/details_element_builtin.dart';
+import 'package:flutter_html_plus/src/builtins/image_builtin.dart';
+import 'package:flutter_html_plus/src/builtins/interactive_element_builtin.dart';
+import 'package:flutter_html_plus/src/builtins/ruby_builtin.dart';
+import 'package:flutter_html_plus/src/builtins/styled_element_builtin.dart';
+import 'package:flutter_html_plus/src/builtins/text_builtin.dart';
+import 'package:flutter_html_plus/src/builtins/vertical_align_builtin.dart';
+import 'package:flutter_html_plus/src/css_parser.dart';
+import 'package:flutter_html_plus/src/processing/befores_afters.dart';
+import 'package:flutter_html_plus/src/processing/lists.dart';
+import 'package:flutter_html_plus/src/processing/margins.dart';
+import 'package:flutter_html_plus/src/processing/relative_sizes.dart';
+import 'package:flutter_html_plus/src/processing/whitespace.dart';
 import 'package:html/dom.dart' as html;
 import 'package:html/parser.dart' as html_parser;
 
@@ -117,6 +117,22 @@ class HtmlParser extends StatefulWidget {
       }
     }
 
+    // Standard HTML elements without special support (such as <button> or
+    // <label>) render their content like a browser would. Unknown custom
+    // tags stay hidden unless an extension handles them.
+    final node = extensionContext.node;
+    final fallbackDisplay = _plainContentTags[extensionContext.elementName];
+    if (node is html.Element && fallbackDisplay != null) {
+      return _UnsupportedElement(
+        name: extensionContext.elementName,
+        elementId: extensionContext.id,
+        elementClasses: extensionContext.classes.toList(),
+        children: children,
+        node: node,
+        style: Style(display: fallbackDisplay),
+      );
+    }
+
     // If no extension or built-in matches, then return an empty content element.
     return EmptyContentElement(node: extensionContext.node);
   }
@@ -142,6 +158,10 @@ class HtmlParser extends StatefulWidget {
           builtIn.matches(extensionContext)) {
         return builtIn.build(extensionContext);
       }
+    }
+
+    if (extensionContext.styledElement is _UnsupportedElement) {
+      return const StyledElementBuiltIn().build(extensionContext);
     }
 
     return const TextSpan(text: "");
@@ -365,7 +385,18 @@ class _HtmlParserState extends State<HtmlParser> {
   /// processing `before`/`after` generated elements, and collapsing margins
   /// according to CSS rules.
   void processTree() {
-    tree = WhitespaceProcessing.processWhitespace(tree);
+    tree = WhitespaceProcessing.processWhitespace(
+      tree,
+      rendersContent: (element) => widget.extensions.any(
+        (extension) => extension.matches(ExtensionContext(
+          node: element.node,
+          parser: widget,
+          styledElement: element,
+          buildContext: context,
+          currentStep: CurrentStep.preProcessing,
+        )),
+      ),
+    );
     tree = RelativeSizesProcessing.processRelativeValues(tree);
     tree = ListProcessing.processLists(tree);
     tree = BeforesAftersProcessing.processBeforesAfters(tree);
@@ -404,3 +435,30 @@ class _HtmlParserState extends State<HtmlParser> {
     return widget.buildFromExtension(extensionContext);
   }
 }
+
+/// A standard HTML element without dedicated support whose content is still
+/// rendered.
+class _UnsupportedElement extends StyledElement {
+  _UnsupportedElement({
+    required super.name,
+    required super.elementId,
+    required super.elementClasses,
+    required super.children,
+    required super.node,
+    required super.style,
+  });
+}
+
+/// Standard HTML elements without dedicated support whose content is
+/// rendered as is, with the display a browser gives them.
+const _plainContentTags = {
+  'button': Display.inlineBlock,
+  'label': Display.inline,
+  'nobr': Display.inline,
+  'form': Display.block,
+  'fieldset': Display.block,
+  'legend': Display.block,
+  'menu': Display.block,
+  'hgroup': Display.block,
+  'search': Display.block,
+};
