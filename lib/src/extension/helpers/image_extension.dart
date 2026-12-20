@@ -26,8 +26,11 @@ class ImageExtension extends ImageBuiltIn {
   }) {
     if (child != null) {
       this.builder = (_) => WidgetSpan(child: child);
+    } else if (builder != null) {
+      this.builder = (context) => WidgetSpan(child: builder.call(context));
     } else {
-      this.builder = (context) => WidgetSpan(child: builder!.call(context));
+      // No custom rendering: only the headers, bundle and so on are used.
+      this.builder = null;
     }
   }
 
@@ -56,6 +59,24 @@ class ImageExtension extends ImageBuiltIn {
     } else {
       this.builder = builder!;
     }
+  }
+
+  @override
+  bool matches(ExtensionContext context) {
+    if (super.matches(context)) return true;
+
+    // A custom builder can also resolve relative sources such as
+    // "/images/a.png", which the built-in renderer can't load.
+    final src = context.attributes['src'];
+    if (builder == null ||
+        !handleNetworkImages ||
+        context.elementName != "img" ||
+        src == null ||
+        src.isEmpty) {
+      return false;
+    }
+    final uri = Uri.tryParse(src);
+    return uri != null && !uri.hasScheme && !src.startsWith(assetSchema);
   }
 
   @override

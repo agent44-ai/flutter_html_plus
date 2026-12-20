@@ -117,6 +117,22 @@ class HtmlParser extends StatefulWidget {
       }
     }
 
+    // Standard HTML elements without special support (such as <button> or
+    // <label>) render their content like a browser would. Unknown custom
+    // tags stay hidden unless an extension handles them.
+    final node = extensionContext.node;
+    final fallbackDisplay = _plainContentTags[extensionContext.elementName];
+    if (node is html.Element && fallbackDisplay != null) {
+      return _UnsupportedElement(
+        name: extensionContext.elementName,
+        elementId: extensionContext.id,
+        elementClasses: extensionContext.classes.toList(),
+        children: children,
+        node: node,
+        style: Style(display: fallbackDisplay),
+      );
+    }
+
     // If no extension or built-in matches, then return an empty content element.
     return EmptyContentElement(node: extensionContext.node);
   }
@@ -142,6 +158,10 @@ class HtmlParser extends StatefulWidget {
           builtIn.matches(extensionContext)) {
         return builtIn.build(extensionContext);
       }
+    }
+
+    if (extensionContext.styledElement is _UnsupportedElement) {
+      return const StyledElementBuiltIn().build(extensionContext);
     }
 
     return const TextSpan(text: "");
@@ -415,3 +435,30 @@ class _HtmlParserState extends State<HtmlParser> {
     return widget.buildFromExtension(extensionContext);
   }
 }
+
+/// A standard HTML element without dedicated support whose content is still
+/// rendered.
+class _UnsupportedElement extends StyledElement {
+  _UnsupportedElement({
+    required super.name,
+    required super.elementId,
+    required super.elementClasses,
+    required super.children,
+    required super.node,
+    required super.style,
+  });
+}
+
+/// Standard HTML elements without dedicated support whose content is
+/// rendered as is, with the display a browser gives them.
+const _plainContentTags = {
+  'button': Display.inlineBlock,
+  'label': Display.inline,
+  'nobr': Display.inline,
+  'form': Display.block,
+  'fieldset': Display.block,
+  'legend': Display.block,
+  'menu': Display.block,
+  'hgroup': Display.block,
+  'search': Display.block,
+};
