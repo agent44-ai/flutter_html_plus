@@ -25,6 +25,7 @@ First release as `flutter_html_plus`, a maintained version of [flutter_html](htt
  - **FIX**: `<sub>` and `<sup>` stay inside the line box, so they aren't clipped. ([#1511](https://github.com/Sub6Resources/flutter_html/issues/1511))
  - **FIX**: Nested tables no longer throw a layout assertion (flutter_html_table_plus). ([#589](https://github.com/Sub6Resources/flutter_html/issues/589))
  - **FIX**: `<iframe>` builds for web and WebAssembly (flutter_html_iframe_plus). ([#1484](https://github.com/Sub6Resources/flutter_html/issues/1484))
+ - **FIX**: No layout errors when Android lays out the first frame with a zero-width window.
  - **FIX**: `<details>` no longer trips a semantics assertion on recent Flutter versions.
  - **FIX**: Imports `package:flutter/widgets.dart` instead of `material.dart` and `cupertino.dart`, which are deprecated from Flutter 3.47.
 
