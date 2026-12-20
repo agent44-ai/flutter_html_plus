@@ -24,12 +24,23 @@ class VerticalAlignBuiltIn extends HtmlExtension {
 
   @override
   InlineSpan build(ExtensionContext context) {
+    final offset = _getVerticalOffset(context.styledElement!);
+    // The text is moved with a Transform, which doesn't change layout. The
+    // Padding reserves the space it is moved into, so the shifted text stays
+    // inside the line box and isn't cut off by a ClipRect or the next line.
     return WidgetSpan(
-      child: Transform.translate(
-        offset: Offset(0, _getVerticalOffset(context.styledElement!)),
-        child: CssBoxWidget.withInlineSpanChildren(
-          children: context.inlineSpanChildren!,
-          style: context.styledElement!.style,
+      alignment: PlaceholderAlignment.baseline,
+      baseline: TextBaseline.alphabetic,
+      child: Padding(
+        padding: offset > 0
+            ? EdgeInsets.only(bottom: offset)
+            : EdgeInsets.only(top: -offset),
+        child: Transform.translate(
+          offset: Offset(0, offset),
+          child: CssBoxWidget.withInlineSpanChildren(
+            children: context.inlineSpanChildren!,
+            style: context.styledElement!.style,
+          ),
         ),
       ),
     );
