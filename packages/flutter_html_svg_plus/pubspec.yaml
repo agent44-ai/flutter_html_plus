@@ -1,6 +1,6 @@
 name: flutter_html_svg_plus
 description: This extension package allows the <svg> tag and svg-based img sources to be rendered using the flutter_html_plus package
-version: 1.0.1
+version: 1.0.2
 homepage: https://agent44.ai
 repository: https://github.com/agent44-ai/flutter_html_plus
 issue_tracker: https://github.com/agent44-ai/flutter_html_plus/issues
@@ -13,7 +13,7 @@ dependencies:
   flutter:
     sdk: flutter
   html: '>=0.15.0 <1.0.0'
-  flutter_html_plus: ^1.0.1
+  flutter_html_plus: '>=1.0.1 <5.0.0'
   flutter_svg: '>=2.0.0 <3.0.0'
 
 dev_dependencies:

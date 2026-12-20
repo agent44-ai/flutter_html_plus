@@ -9,6 +9,12 @@
 
 Already using `flutter_html`? Change the package name in your imports and your app keeps working, minus the bugs. Every class (`Html`, `Style`, `TagExtension` and the rest) keeps its name.
 
+<p align="center">
+  <img src="https://raw.githubusercontent.com/agent44-ai/flutter_html_plus/main/doc/screenshots/framed/ios_help.png" width="240" alt="iOS: a help article with a pricing table, a tip box and a numbered list">
+  <img src="https://raw.githubusercontent.com/agent44-ai/flutter_html_plus/main/doc/screenshots/framed/android_recipe.png" width="240" alt="Android: a recipe with nested lists and styled text">
+  <img src="https://raw.githubusercontent.com/agent44-ai/flutter_html_plus/main/doc/screenshots/framed/ios_notes.png" width="240" alt="iOS dark mode: release notes with styled list items, sub and sup, and a blockquote">
+</p>
+
 ## Why flutter_html_plus?
 
 `flutter_html` stopped building when `html` 0.15.7 came out, and a long list of rendering bugs had piled up. They're fixed here:

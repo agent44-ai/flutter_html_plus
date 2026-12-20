@@ -1,6 +1,6 @@
 name: flutter_html_all_plus
 description: All optional flutter_html_plus widgets, bundled into a single package.
-version: 1.0.1
+version: 1.0.2
 homepage: https://agent44.ai
 repository: https://github.com/agent44-ai/flutter_html_plus
 issue_tracker: https://github.com/agent44-ai/flutter_html_plus/issues
@@ -12,7 +12,7 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  flutter_html_plus: ^1.0.1
+  flutter_html_plus: '>=1.0.1 <5.0.0'
   flutter_html_audio_plus: ^1.0.1
   flutter_html_iframe_plus: ^1.0.1
   flutter_html_math_plus: ^1.0.1
