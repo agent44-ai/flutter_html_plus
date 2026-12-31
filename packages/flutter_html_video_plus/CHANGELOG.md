@@ -1,3 +1,7 @@
+## 1.0.3
+
+ - Require video_player 2.7.0 or newer. The add-on uses `VideoPlayerController.networkUrl`, which older versions lack, so the old lower bound let apps resolve a video_player it could not compile against.
+
 ## 1.0.2
 
  - Works with flutter_html_plus 4.0.0.
